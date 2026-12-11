@@ -7,6 +7,7 @@ import { useCart } from "./cart-provider";
 import { naira } from "@/lib/money";
 import { deliveryZones, findZone, deliveryNote } from "@/lib/shipping";
 import { brand, whatsappLink } from "@/lib/brand";
+import { GarmentPlate } from "@/components/garment-plate";
 
 export function CartView({ paymentsReady }: { paymentsReady: boolean }) {
   const { lines, subtotal, setQty, remove, count } = useCart();
@@ -67,7 +68,7 @@ export function CartView({ paymentsReady }: { paymentsReady: boolean }) {
     return (
       <section className="shell py-20">
         <div className="mx-auto max-w-xl text-center">
-          <p className="label text-muted">Your bag</p>
+          <p className="eyebrow">Your bag</p>
           <h1 className="mt-3 text-3xl">Empty, for now.</h1>
           <p className="mt-3 text-muted">
             We work in small runs. When a size is gone, it is usually gone.
@@ -94,10 +95,10 @@ export function CartView({ paymentsReady }: { paymentsReady: boolean }) {
     <section className="shell py-10 md:py-14">
       <div className="flex items-baseline justify-between gap-4">
         <div>
-          <p className="label text-muted">Checkout</p>
-          <h1 className="mt-2 text-3xl">Your bag</h1>
+          <p className="eyebrow">Checkout</p>
+          <h1 className="mt-3 text-3xl">Your bag</h1>
         </div>
-        <p className="label text-muted">
+        <p className="eyebrow">
           {count} {count === 1 ? "piece" : "pieces"}
         </p>
       </div>
@@ -107,20 +108,32 @@ export function CartView({ paymentsReady }: { paymentsReady: boolean }) {
           <ul className="divide-y divide-line border-y border-line">
             {lines.map((line) => (
               <li key={`${line.id}-${line.size}`} className="flex gap-4 py-5 sm:gap-6">
-                <Link href={`/product/${line.slug}`} className="card-media h-32 w-24 shrink-0 sm:h-40 sm:w-32">
+                <Link
+                  href={`/product/${line.slug}`}
+                  className="media h-32 w-24 shrink-0 sm:h-40 sm:w-32"
+                >
                   {line.image ? (
                     <Image src={line.image} alt={line.name} fill sizes="128px" className="object-cover" />
-                  ) : null}
+                  ) : line.category ? (
+                    <GarmentPlate
+                      colours={line.colours?.length ? line.colours : ["Stone"]}
+                      category={line.category}
+                      name={line.name}
+                      variant="thumb"
+                    />
+                  ) : (
+                    <span className="block h-full w-full bg-paper-3" />
+                  )}
                 </Link>
                 <div className="flex min-w-0 flex-1 flex-col">
                   <div className="flex items-start justify-between gap-4">
                     <div>
-                      <Link href={`/product/${line.slug}`} className="font-display text-lg leading-tight hover:text-clay">
+                      <Link href={`/product/${line.slug}`} className="display text-lg leading-tight transition-opacity hover:opacity-70">
                         {line.name}
                       </Link>
-                      <p className="label mt-1.5 text-muted">Size {line.size}</p>
+                      <p className="mt-1.5 text-[0.625rem] uppercase tracking-[0.16em] text-muted">Size {line.size}</p>
                     </div>
-                    <p className="font-mono text-sm">{naira(line.price * line.qty)}</p>
+                    <p className="price text-sm">{naira(line.price * line.qty)}</p>
                   </div>
                   <div className="mt-auto flex items-center justify-between pt-4">
                     <div className="flex items-center border border-line">
@@ -131,7 +144,7 @@ export function CartView({ paymentsReady }: { paymentsReady: boolean }) {
                       >
                         −
                       </button>
-                      <span className="w-8 text-center font-mono text-sm">{line.qty}</span>
+                      <span className="price w-8 text-center text-sm">{line.qty}</span>
                       <button
                         onClick={() => setQty(line.id, line.size, line.qty + 1)}
                         className="h-10 w-10 hover:bg-paper-2"
@@ -140,7 +153,7 @@ export function CartView({ paymentsReady }: { paymentsReady: boolean }) {
                         +
                       </button>
                     </div>
-                    <button onClick={() => remove(line.id, line.size)} className="label btn-quiet text-muted">
+                    <button onClick={() => remove(line.id, line.size)} className="text-[0.625rem] uppercase tracking-[0.16em] text-muted underline underline-offset-4 transition-colors hover:text-ink">
                       Remove
                     </button>
                   </div>
@@ -157,7 +170,7 @@ export function CartView({ paymentsReady }: { paymentsReady: boolean }) {
 
             <div className="mt-6 grid gap-6 sm:grid-cols-2">
               <label className="block">
-                <span className="label text-muted">Full name</span>
+                <span className="eyebrow">Full name</span>
                 <input
                   className="field"
                   value={form.name}
@@ -167,7 +180,7 @@ export function CartView({ paymentsReady }: { paymentsReady: boolean }) {
                 />
               </label>
               <label className="block">
-                <span className="label text-muted">Phone (WhatsApp)</span>
+                <span className="eyebrow">Phone (WhatsApp)</span>
                 <input
                   className="field"
                   value={form.phone}
@@ -179,7 +192,7 @@ export function CartView({ paymentsReady }: { paymentsReady: boolean }) {
                 />
               </label>
               <label className="block sm:col-span-2">
-                <span className="label text-muted">Email</span>
+                <span className="eyebrow">Email</span>
                 <input
                   className="field"
                   type="email"
@@ -190,7 +203,7 @@ export function CartView({ paymentsReady }: { paymentsReady: boolean }) {
                 />
               </label>
               <label className="block sm:col-span-2">
-                <span className="label text-muted">Delivery zone</span>
+                <span className="eyebrow">Delivery zone</span>
                 <select
                   className="field"
                   value={zoneId}
@@ -204,7 +217,7 @@ export function CartView({ paymentsReady }: { paymentsReady: boolean }) {
                 </select>
               </label>
               <label className="block sm:col-span-2">
-                    <span className="label text-muted">Street address</span>
+                    <span className="eyebrow">Street address</span>
                     <input
                       className="field"
                       value={form.address}
@@ -214,7 +227,7 @@ export function CartView({ paymentsReady }: { paymentsReady: boolean }) {
                     />
                   </label>
                   <label className="block">
-                    <span className="label text-muted">City / area</span>
+                    <span className="eyebrow">City / area</span>
                     <input
                       className="field"
                       value={form.city}
@@ -224,7 +237,7 @@ export function CartView({ paymentsReady }: { paymentsReady: boolean }) {
                     />
                   </label>
                   <label className="block">
-                    <span className="label text-muted">State</span>
+                    <span className="eyebrow">State</span>
                     <input
                       className="field"
                       value={form.state}
@@ -234,7 +247,7 @@ export function CartView({ paymentsReady }: { paymentsReady: boolean }) {
                     />
                   </label>
               <label className="block sm:col-span-2">
-                <span className="label text-muted">Note for us (optional)</span>
+                <span className="eyebrow">Note for us (optional)</span>
                 <input
                   className="field"
                   value={form.note}
@@ -247,24 +260,24 @@ export function CartView({ paymentsReady }: { paymentsReady: boolean }) {
         </div>
 
         <aside className="md:col-span-5">
-          <div className="border border-line bg-paper-2/40 p-6 md:sticky md:top-24">
-            <h2 className="label text-muted">Order summary</h2>
+          <div className="bg-paper-2/60 p-6 md:sticky md:top-28 md:p-7">
+            <h2 className="eyebrow">Order summary</h2>
             <dl className="mt-4 space-y-3 text-sm">
               <div className="flex justify-between">
                 <dt className="text-muted">Subtotal</dt>
-                <dd className="font-mono">{naira(subtotal)}</dd>
+                <dd className="price">{naira(subtotal)}</dd>
               </div>
               <div className="flex justify-between">
                 <dt className="text-muted">
                   Delivery
                   <span className="block text-xs">{zone.label}</span>
                 </dt>
-                <dd className="font-mono">{delivery === 0 ? "Free" : naira(delivery)}</dd>
+                <dd className="price">{delivery === 0 ? "Free" : naira(delivery)}</dd>
               </div>
               <p className="text-xs leading-relaxed text-muted">{deliveryNote}</p>
               <div className="flex justify-between border-t border-line pt-3">
                 <dt className="label">Total</dt>
-                <dd className="font-display text-xl">{naira(total)}</dd>
+                <dd className="display text-xl">{naira(total)}</dd>
               </div>
             </dl>
 

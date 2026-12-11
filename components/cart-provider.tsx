@@ -4,6 +4,8 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import Link from "next/link";
 import { naira } from "@/lib/money";
 import { brand, whatsappLink } from "@/lib/brand";
+import type { Category } from "@/lib/types";
+import { GarmentPlate } from "./garment-plate";
 
 export type Line = {
   id: string;
@@ -11,6 +13,9 @@ export type Line = {
   name: string;
   price: number;
   image?: string;
+  /** Kept so a cart line without a photo can still draw the garment. */
+  category?: Category;
+  colours?: string[];
   size: string;
   qty: number;
 };
@@ -189,15 +194,20 @@ function CartDrawer() {
         role="dialog"
         aria-modal="true"
         aria-label="Your bag"
-        className={`absolute right-0 top-0 flex h-full w-full max-w-[26rem] flex-col bg-paper shadow-[-20px_0_60px_rgba(22,18,14,0.18)] transition-transform duration-300 ease-out ${
+        className={`absolute right-0 top-0 flex h-full w-full max-w-[26rem] flex-col bg-paper shadow-[-24px_0_70px_rgba(18,17,16,0.22)] transition-transform duration-[560ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
           open ? "translate-x-0" : "translate-x-full"
         }`}
       >
         <div className="flex items-center justify-between border-b border-line px-5 py-4">
           <p className="label">
-            Your bag <span className="text-muted">({count})</span>
+            Your bag <span className="price text-muted">({count})</span>
           </p>
-          <button ref={closeRef} onClick={() => setOpen(false)} className="label btn-quiet" aria-label="Close bag">
+          <button
+            ref={closeRef}
+            onClick={() => setOpen(false)}
+            className="text-[0.625rem] uppercase tracking-[0.18em] text-muted transition-colors hover:text-ink"
+            aria-label="Close bag"
+          >
             Close
           </button>
         </div>
@@ -205,7 +215,7 @@ function CartDrawer() {
         <div className="flex-1 overflow-y-auto px-5">
           {lines.length === 0 ? (
             <div className="flex h-full flex-col items-start justify-center gap-4 pb-16">
-              <p className="font-display text-2xl">Nothing in the bag yet.</p>
+              <p className="display text-2xl">Nothing in the bag yet.</p>
               <p className="max-w-[30ch] text-muted">
                 Pieces are made in small runs. When one sells out, it is usually gone.
               </p>
@@ -220,25 +230,34 @@ function CartDrawer() {
                   <Link
                     href={`/product/${line.slug}`}
                     onClick={() => setOpen(false)}
-                    className="card-media h-28 w-[5.5rem] shrink-0"
+                    className="media h-28 w-[5.5rem] shrink-0"
                   >
                     {line.image ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={line.image} alt="" className="h-full w-full object-cover" />
-                    ) : null}
+                    ) : line.category ? (
+                      <GarmentPlate
+                        colours={line.colours?.length ? line.colours : ["Stone"]}
+                        category={line.category}
+                        name={line.name}
+                        variant="thumb"
+                      />
+                    ) : (
+                      <span className="block h-full w-full bg-paper-3" />
+                    )}
                   </Link>
                   <div className="flex min-w-0 flex-1 flex-col">
                     <div className="flex items-start justify-between gap-3">
                       <Link
                         href={`/product/${line.slug}`}
                         onClick={() => setOpen(false)}
-                        className="text-[0.95rem] leading-snug hover:text-clay"
+                        className="text-[0.95rem] leading-snug transition-opacity hover:opacity-70"
                       >
                         {line.name}
                       </Link>
-                      <span className="font-mono text-sm">{naira(line.price * line.qty)}</span>
+                      <span className="price text-sm">{naira(line.price * line.qty)}</span>
                     </div>
-                    <p className="label mt-1 text-muted">Size {line.size}</p>
+                    <p className="mt-1 text-[0.625rem] uppercase tracking-[0.16em] text-muted">Size {line.size}</p>
                     <div className="mt-auto flex items-center justify-between pt-3">
                       <div className="flex items-center border border-line">
                         <button
@@ -248,7 +267,7 @@ function CartDrawer() {
                         >
                           −
                         </button>
-                        <span className="w-8 text-center font-mono text-sm">{line.qty}</span>
+                        <span className="price w-8 text-center text-sm">{line.qty}</span>
                         <button
                           onClick={() => setQty(line.id, line.size, line.qty + 1)}
                           className="h-9 w-9 text-lg leading-none hover:bg-paper-2"
@@ -272,7 +291,7 @@ function CartDrawer() {
           <div className="border-t border-line bg-paper px-5 py-5">
             <div className="flex items-baseline justify-between">
               <span className="label text-muted">Subtotal</span>
-              <span className="font-display text-xl">{naira(subtotal)}</span>
+              <span className="display text-xl">{naira(subtotal)}</span>
             </div>
             <p className="mt-1 text-sm text-muted">Delivery is calculated at checkout.</p>
             <Link href="/cart" onClick={() => setOpen(false)} className="btn btn-solid mt-4 w-full">
@@ -286,7 +305,7 @@ function CartDrawer() {
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="label mt-3 block text-center text-muted underline underline-offset-4 hover:text-clay"
+              className="mt-4 block text-center text-[0.625rem] uppercase tracking-[0.16em] text-muted underline underline-offset-4 transition-colors hover:text-ink"
             >
               Or order on WhatsApp
             </a>

@@ -3,14 +3,25 @@
 import Image from "next/image";
 import { useState } from "react";
 import { GarmentPlate } from "@/components/garment-plate";
+import type { Category } from "@/lib/types";
 
-export function Gallery({ images, name, colours = [], category }: { images: string[]; name: string; colours?: string[]; category: string }) {
+export function Gallery({
+  images,
+  name,
+  colours = [],
+  category,
+}: {
+  images: string[];
+  name: string;
+  colours?: string[];
+  category: Category;
+}) {
   const [active, setActive] = useState(0);
   const current = images[active] ?? images[0];
 
   return (
     <div>
-      <div className="card-media aspect-[4/5] bg-paper-2">
+      <div className="media aspect-[4/5]">
         {current ? (
           <Image
             key={current}
@@ -22,7 +33,7 @@ export function Gallery({ images, name, colours = [], category }: { images: stri
             className="object-cover"
           />
         ) : (
-          <GarmentPlate colours={colours} category={category} variant="hero" />
+          <GarmentPlate colours={colours} category={category} name={name} variant="hero" />
         )}
       </div>
 

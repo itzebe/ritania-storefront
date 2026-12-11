@@ -21,8 +21,8 @@ export default function DeliveryPage() {
       <section className="shell py-14">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-4">
-            <p className="label text-muted">Shipping</p>
-            <h1 className="mt-2 text-3xl md:text-4xl">Delivery &amp; returns</h1>
+            <p className="eyebrow">Shipping</p>
+            <h1 className="mt-2 text-3xl">Delivery &amp; returns</h1>
             <p className="mt-4 max-w-[34ch] text-muted">
               Everything leaves from {brand.city}. Close by is one to two working days; other states
               go by waybill.
@@ -53,7 +53,7 @@ export default function DeliveryPage() {
                     <tr key={z.id} className="border-b border-line">
                       <th scope="row" className="py-3 pr-4 font-normal">{z.label}</th>
                       <td className="py-3 pr-4 text-muted">{z.eta}</td>
-                      <td className="py-3 text-right font-mono">
+                      <td className="py-3 text-right price">
                         {naira(z.fee)}–{naira(z.feeMax)}
                       </td>
                     </tr>
@@ -97,11 +97,11 @@ export default function DeliveryPage() {
               </p>
               <p className="mt-3 text-sm text-muted">
                 Something wrong with a payment? Quote your order reference and{" "}
-                <a href={whatsappLink(`Hello ${brand.name}, I need help with a payment.`)} className="link-underline" target="_blank" rel="noopener noreferrer">
+                <a href={whatsappLink(`Hello ${brand.name}, I need help with a payment.`)} className="link-line" target="_blank" rel="noopener noreferrer">
                   message us
                 </a>{" "}
                 — or{" "}
-                <Link href="/faq" className="link-underline">
+                <Link href="/faq" className="link-line">
                   read the questions page
                 </Link>
                 .

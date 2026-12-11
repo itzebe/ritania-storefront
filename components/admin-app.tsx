@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { AUDIENCES, CATEGORIES, type Order, type Product } from "@/lib/types";
 import { naira } from "@/lib/money";
+import { GarmentPlate } from "@/components/garment-plate";
 import { brand } from "@/lib/brand";
 import { slugify } from "@/lib/slug";
 
@@ -510,10 +511,17 @@ export function AdminApp({ writable }: { writable: boolean }) {
                 <ul className="mt-2 divide-y divide-line border-b border-line">
                   {products.map((p) => (
                     <li key={p.id} className="flex flex-wrap items-center gap-4 py-4">
-                      <div className="relative h-20 w-16 shrink-0 bg-paper-2">
+                      <div className="relative h-20 w-16 shrink-0 overflow-hidden bg-paper-2">
                         {p.images[0] ? (
                           <Image src={p.images[0]} alt="" fill sizes="64px" className="object-cover" />
-                        ) : null}
+                        ) : (
+                          <GarmentPlate
+                            colours={p.colours}
+                            category={p.category}
+                            name={p.name}
+                            variant="thumb"
+                          />
+                        )}
                       </div>
                       <div className="min-w-0 flex-1">
                         <p className="text-[0.95rem]">{p.name}</p>

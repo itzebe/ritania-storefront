@@ -42,10 +42,10 @@ export default async function ShopPage({
       <JsonLd data={breadcrumbs([{ name: "Home", href: "/" }, { name: "Shop", href: "/shop" }])} />
       <JsonLd data={itemList(list)} />
 
-      <section className="shell pt-10 md:pt-14">
+      <section className="shell pt-12 md:pt-16">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="label text-muted">The collection</p>
+            <p className="eyebrow">The collection</p>
             <h1 className="mt-2 text-3xl md:text-4xl">
               {q
                 ? `Results for “${q}”`
@@ -61,13 +61,13 @@ export default async function ShopPage({
                         ? "Unisex pieces"
                         : "All pieces"}
             </h1>
-            <p className="mt-3 max-w-[52ch] text-muted">
+            <p className="mt-5 max-w-[48ch] text-muted">
               Every piece is listed with the sizes it comes in and what is left in stock. Trousers
               are sold by waist, everything else by size; ask us for the measurements of any piece.
             </p>
           </div>
-          <Link href="/size-guide" className="label link-underline shrink-0">
-            Size guide →
+          <Link href="/size-guide" className="label link-line shrink-0 text-[0.625rem]">
+            Size guide
           </Link>
         </div>
 

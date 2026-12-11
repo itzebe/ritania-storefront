@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from "react";
 import { demoMode } from "@/lib/brand";
 
-const KEY = "asa.demo.dismissed";
+const KEY = "ritania.demo.dismissed";
 let dismissed = false;
 let loaded = false;
 const listeners = new Set<() => void>();
@@ -48,22 +48,20 @@ export function DemoNotice() {
   if (!demoMode || hidden) return null;
 
   return (
-    <div className="border-b border-line bg-paper-3/70">
-      <div className="shell flex items-center justify-between gap-3 py-1.5">
-        <p className="label truncate text-[0.625rem] text-ink-2">
-          <span className="text-clay">Demo</span>
-          <span className="sm:hidden"> · sample pieces</span>
-          <span className="hidden sm:inline"> · sample pieces &amp; prices, replace with your own</span>
-          <a href="/admin" className="ml-2 hidden underline underline-offset-2 hover:text-clay sm:inline">
+    <div className="border-b border-line bg-paper-2">
+      <div className="shell flex items-center justify-between gap-4 py-1.5">
+        <p className="truncate text-[0.5625rem] uppercase tracking-[0.18em] text-muted">
+          Sample catalogue — pieces and prices are placeholders
+          <a href="/admin" className="ml-2 text-ink underline underline-offset-2 hover:text-clay">
             add your own
           </a>
         </p>
         <button
           onClick={dismiss}
-          className="label shrink-0 text-[0.625rem] text-muted hover:text-ink"
-          aria-label="Dismiss demo notice"
+          className="shrink-0 text-[0.5625rem] uppercase tracking-[0.18em] text-muted hover:text-ink"
+          aria-label="Dismiss notice"
         >
-          Dismiss
+          Close
         </button>
       </div>
     </div>

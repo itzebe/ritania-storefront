@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/jsonld";
+import { GarmentFlat } from "@/components/garment-flat";
 import { breadcrumbs } from "@/lib/jsonld";
 import {
   brand,
@@ -57,7 +58,7 @@ export default function AboutPage() {
       <section className="shell py-14">
         <div className="grid gap-10 md:grid-cols-12 md:items-end">
           <div className="md:col-span-7">
-            <p className="label text-muted">
+            <p className="eyebrow">
               The label · {brand.city}
               {brand.established ? ` · since ${brand.established}` : ""}
             </p>
@@ -77,12 +78,30 @@ export default function AboutPage() {
 
         <div className="mt-12 grid gap-8 md:grid-cols-12">
           <div className="md:col-span-7">
-            <div className="flex aspect-[4/3] flex-col justify-between border border-line bg-paper-2 p-6 md:aspect-[16/11] md:p-8">
-              <p className="label text-[0.5625rem] text-muted">The house</p>
-              <p className="font-display text-[4.5rem] leading-none text-ink/15 md:text-[7rem]" aria-hidden="true">
-                {brand.name}
-              </p>
-              <p className="label text-[0.5625rem] text-muted">
+            <div
+              className="relative flex aspect-[4/3] flex-col justify-between overflow-hidden p-6 md:aspect-[16/11] md:p-8"
+              style={{ backgroundColor: "#ded5c6", color: "#121110" }}
+            >
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0"
+                style={{
+                  background:
+                    "radial-gradient(120% 80% at 50% -10%, rgba(255,255,255,0.5), rgba(255,255,255,0) 62%)",
+                }}
+              />
+              <span
+                aria-hidden="true"
+                className="absolute inset-4 border md:inset-5"
+                style={{ borderColor: "rgba(18,17,16,0.14)" }}
+              />
+              <GarmentFlat
+                category="Occasion"
+                name="Blazer"
+                className="absolute left-1/2 top-1/2 w-[52%] max-w-[22rem] -translate-x-1/2 -translate-y-1/2 opacity-90"
+              />
+              <p className="relative label text-[0.5625rem] text-ink/60">The house</p>
+              <p className="relative label text-[0.5625rem] text-ink/60">
                 {brand.city} · since {brand.established}
               </p>
             </div>
@@ -134,7 +153,7 @@ export default function AboutPage() {
       <section className="shell py-16">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-5">
-            <p className="label text-muted">Talk to us</p>
+            <p className="eyebrow">Talk to us</p>
             <h2 className="mt-2 text-2xl">Message the label.</h2>
             <p className="mt-4 text-muted">
               Sizing, fabric, delivery, or a piece you saw somewhere else — send a message and a

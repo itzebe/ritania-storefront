@@ -21,8 +21,8 @@ export default function FaqPage() {
       <section className="shell py-14">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-4">
-            <p className="label text-muted">Help</p>
-            <h1 className="mt-2 text-3xl md:text-4xl">Questions, answered.</h1>
+            <p className="eyebrow">Help</p>
+            <h1 className="mt-2 text-3xl">Questions, answered.</h1>
             <p className="mt-4 max-w-[32ch] text-muted">
               If your question is not here, WhatsApp is the fastest way to reach us.
             </p>
@@ -51,11 +51,11 @@ export default function FaqPage() {
 
             <p className="mt-8 text-sm text-muted">
               Still unsure?{" "}
-              <Link href="/size-guide" className="link-underline">
+              <Link href="/size-guide" className="link-line">
                 Check the size guide
               </Link>{" "}
               or{" "}
-              <Link href="/delivery-returns" className="link-underline">
+              <Link href="/delivery-returns" className="link-line">
                 read the delivery and returns policy
               </Link>
               .

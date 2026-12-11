@@ -35,9 +35,9 @@ export function Newsletter() {
   }
 
   return (
-    <form className="mt-8" onSubmit={submit}>
-      <label htmlFor="newsletter-email" className="label text-muted">
-        New pieces, first
+    <form className="mt-2" onSubmit={submit}>
+      <label htmlFor="newsletter-email" className="sr-only">
+        Email address
       </label>
       <div className="mt-2 flex items-end gap-3 border-b border-line focus-within:border-ink">
         <input

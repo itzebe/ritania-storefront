@@ -26,6 +26,8 @@ export function AddToBag({ product }: { product: Product }) {
       name: product.name,
       price: product.price,
       image: product.images[0],
+      category: product.category,
+      colours: product.colours,
       size,
       qty,
     });
@@ -68,7 +70,7 @@ export function AddToBag({ product }: { product: Product }) {
                   }}
                   aria-pressed={selected}
                   disabled={soldOut}
-                  className={`min-h-11 min-w-11 border px-3 font-mono text-sm transition-colors ${
+                  className={`price min-h-11 min-w-11 border px-3 text-sm transition-colors ${
                     selected ? "border-ink bg-ink text-paper" : "border-line hover:border-ink"
                   } disabled:opacity-40`}
                 >
@@ -92,7 +94,7 @@ export function AddToBag({ product }: { product: Product }) {
           >
             −
           </button>
-          <span className="w-8 text-center font-mono text-sm">{qty}</span>
+          <span className="price w-8 text-center text-sm">{qty}</span>
           <button
             onClick={() => setQty((q) => Math.min(maxQty, q + 1))}
             className="h-11 w-11 text-lg hover:bg-paper-2"

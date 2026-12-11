@@ -43,15 +43,15 @@ export default function SizeGuidePage() {
       <section className="shell py-14">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-4">
-            <p className="label text-muted">Fit</p>
-            <h1 className="mt-2 text-3xl md:text-4xl">Size guide</h1>
+            <p className="eyebrow">Fit</p>
+            <h1 className="mt-2 text-3xl">Size guide</h1>
             <p className="mt-4 max-w-[34ch] text-muted">
               Every piece says who it is cut for. Women&apos;s pieces run UK 6–14, men&apos;s and
               unisex pieces S–XXL, and trousers are sold by waist. Ask us for the measurements of the
               piece you are looking at and we will send them before you pay.
             </p>
             <div className="mt-6 border-t border-line pt-4 text-sm">
-              <p className="label text-muted">Between sizes?</p>
+              <p className="eyebrow">Between sizes?</p>
               <p className="mt-2 text-ink-2">
                 Go up for a relaxed fit, down for a close one. Or send us your measurements and we
                 will tell you which size to take.
@@ -84,10 +84,10 @@ export default function SizeGuidePage() {
                 <tbody>
                   {womens.map((r) => (
                     <tr key={r.size} className="border-b border-line">
-                      <th scope="row" className="py-3 pr-4 font-mono text-sm font-normal">{r.size}</th>
-                      <td className="py-3 pr-4 font-mono">{r.bust}</td>
-                      <td className="py-3 pr-4 font-mono">{r.waist}</td>
-                      <td className="py-3 font-mono">{r.hip}</td>
+                      <th scope="row" className="py-3 pr-4 price text-sm font-normal">{r.size}</th>
+                      <td className="py-3 pr-4 price">{r.bust}</td>
+                      <td className="py-3 pr-4 price">{r.waist}</td>
+                      <td className="py-3 price">{r.hip}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -111,11 +111,11 @@ export default function SizeGuidePage() {
                 <tbody>
                   {tops.map((r) => (
                     <tr key={r.size} className="border-b border-line">
-                      <th scope="row" className="py-3 pr-4 font-mono text-sm font-normal">{r.size}</th>
-                      <td className="py-3 pr-4 font-mono">{r.chest}</td>
-                      <td className="py-3 pr-4 font-mono">{r.waist}</td>
-                      <td className="py-3 pr-4 font-mono">{r.shoulder}</td>
-                      <td className="py-3 font-mono">{r.sleeve}</td>
+                      <th scope="row" className="py-3 pr-4 price text-sm font-normal">{r.size}</th>
+                      <td className="py-3 pr-4 price">{r.chest}</td>
+                      <td className="py-3 pr-4 price">{r.waist}</td>
+                      <td className="py-3 pr-4 price">{r.shoulder}</td>
+                      <td className="py-3 price">{r.sleeve}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -138,10 +138,10 @@ export default function SizeGuidePage() {
                 <tbody>
                   {trousers.map((r) => (
                     <tr key={r.waistIn} className="border-b border-line">
-                      <th scope="row" className="py-3 pr-4 font-mono text-sm font-normal">{r.waistIn}</th>
-                      <td className="py-3 pr-4 font-mono">{r.waistCm}</td>
-                      <td className="py-3 pr-4 font-mono">{r.hip}</td>
-                      <td className="py-3 font-mono">{r.inseam}</td>
+                      <th scope="row" className="py-3 pr-4 price text-sm font-normal">{r.waistIn}</th>
+                      <td className="py-3 pr-4 price">{r.waistCm}</td>
+                      <td className="py-3 pr-4 price">{r.hip}</td>
+                      <td className="py-3 price">{r.inseam}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -189,7 +189,7 @@ export default function SizeGuidePage() {
             <p className="mt-10 border-t border-line pt-4 text-sm text-muted">
               Sizes above are a guide only. The measurements of the piece you order are confirmed on
               WhatsApp before payment —{" "}
-              <Link href="/shop" className="link-underline">
+              <Link href="/shop" className="link-line">
                 browse the collection
               </Link>{" "}
               and ask us about any piece.

@@ -5,6 +5,7 @@ import { getProducts, getProductBySlug, relatedProducts } from "@/lib/products";
 import { Gallery } from "@/components/gallery";
 import { AddToBag } from "@/components/add-to-bag";
 import { ProductCard } from "@/components/product-card";
+import { Reveal } from "@/components/reveal";
 import { JsonLd } from "@/components/jsonld";
 import { breadcrumbs, productLd } from "@/lib/jsonld";
 import { naira } from "@/lib/money";
@@ -55,36 +56,42 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       />
 
       <div className="shell">
-        <nav aria-label="Breadcrumb" className="label flex flex-wrap items-center gap-2 pt-6 text-muted">
-          <Link href="/" className="hover:text-clay">
+        <nav
+          aria-label="Breadcrumb"
+          className="flex flex-wrap items-center gap-2 pt-7 text-[0.625rem] uppercase tracking-[0.16em] text-muted"
+        >
+          <Link href="/" className="link-line">
             Home
           </Link>
-          <span aria-hidden="true">/</span>
-          <Link href="/shop" className="hover:text-clay">
+          <span aria-hidden="true" className="text-line">/</span>
+          <Link href="/shop" className="link-line">
             Shop
           </Link>
-          <span aria-hidden="true">/</span>
-          <Link href={`/shop?category=${encodeURIComponent(product.category)}`} className="hover:text-clay">
+          <span aria-hidden="true" className="text-line">/</span>
+          <Link
+            href={`/shop?category=${encodeURIComponent(product.category)}`}
+            className="link-line"
+          >
             {product.category}
           </Link>
-          <span aria-hidden="true">/</span>
+          <span aria-hidden="true" className="text-line">/</span>
           <span className="text-ink">{product.name}</span>
         </nav>
 
-        <div className="mt-6 grid gap-10 pb-16 md:grid-cols-12 md:gap-12">
+        <div className="mt-8 grid gap-10 pb-20 md:grid-cols-12 md:gap-14">
           <div className="md:col-span-7">
             <Gallery images={product.images} name={product.name} colours={product.colours} category={product.category} />
           </div>
 
-          <div className="md:col-span-5">
-            <div className="md:sticky md:top-24">
-              <p className="label text-clay">
+          <div className="md:col-span-4 md:col-start-9">
+            <div className="md:sticky md:top-28">
+              <p className="eyebrow">
                 {product.category} · {product.audience}
               </p>
-              <h1 className="mt-2 text-3xl">{product.name}</h1>
-              <p className="mt-3 max-w-[38ch] text-ink-2">{product.summary}</p>
+              <h1 className="mt-3 text-3xl">{product.name}</h1>
+              <p className="mt-4 max-w-[36ch] text-ink-2">{product.summary}</p>
 
-              <div className="mt-6">
+              <div className="mt-8">
                 <AddToBag product={product} />
               </div>
 
@@ -162,36 +169,39 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         </div>
       </div>
 
-      <section className="shell border-t border-line py-16">
-        <div className="flex items-end justify-between gap-6">
+      <section className="shell border-t border-line pt-14 pb-20">
+        <Reveal className="flex items-end justify-between gap-6">
           <h2 className="text-2xl">Wear it with</h2>
-          <Link href={`/shop?category=${encodeURIComponent(product.category)}`} className="label link-underline">
-            More {product.category.toLowerCase()} →
+          <Link
+            href={`/shop?category=${encodeURIComponent(product.category)}`}
+            className="label link-line shrink-0 text-[0.625rem]"
+          >
+            More {product.category.toLowerCase()}
           </Link>
-        </div>
-        <div className="mt-8 grid grid-cols-2 gap-x-5 gap-y-10 lg:grid-cols-4">
-          {related.map((p) => (
-            <ProductCard key={p.id} product={p} />
+        </Reveal>
+        <div className="mt-10 grid grid-cols-2 gap-x-5 gap-y-12 lg:grid-cols-4 lg:gap-x-6">
+          {related.map((p, i) => (
+            <Reveal key={p.id} delay={i * 80}>
+              <ProductCard product={p} />
+            </Reveal>
           ))}
         </div>
       </section>
 
-      <section className="shell pb-16">
-        <div className="relative overflow-hidden bg-moss text-paper">
-          <div className="grid items-center gap-0 md:grid-cols-2">
-            <div className="flex aspect-[4/3] items-end border-b border-paper/20 p-6 md:aspect-[16/11] md:border-b-0 md:border-r md:p-8">
-              <p className="font-display text-[3.5rem] leading-none text-paper/20 md:text-[5rem]" aria-hidden="true">
-                {brand.name}
-              </p>
-            </div>
-            <div className="px-6 py-10 sm:px-10">
-              <p className="label text-paper/60">Made in small runs</p>
-              <h2 className="mt-3 font-display text-2xl">The same cloth rarely comes twice.</h2>
-              <p className="mt-3 max-w-[40ch] text-sm text-paper/80">
-                When a run sells out we do not reorder the cloth. If you want a piece, take the size
-                now — or ask us whether it can be made again.
-              </p>
-            </div>
+      <section className="bg-moss text-paper">
+        <div className="shell grid gap-10 py-16 md:grid-cols-12 md:items-center md:py-20">
+          <div className="md:col-span-3">
+            <p className="display text-[2.5rem] leading-none text-paper/25" aria-hidden="true">
+              {brand.name}
+            </p>
+          </div>
+          <div className="md:col-span-7 md:col-start-5">
+            <p className="eyebrow text-paper/55">Made in small runs</p>
+            <h2 className="mt-3 text-2xl">The same cloth rarely comes twice.</h2>
+            <p className="mt-4 max-w-[46ch] text-sm text-paper/75">
+              When a run sells out we do not reorder the cloth. If you want a piece, take the size
+              now — or ask us whether it can be made again.
+            </p>
           </div>
         </div>
       </section>

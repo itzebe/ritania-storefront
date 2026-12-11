@@ -21,8 +21,8 @@ export default function CreditsPage() {
     <>
       <JsonLd data={breadcrumbs([{ name: "Home", href: "/" }, { name: "Credits", href: "/credits" }])} />
       <section className="shell py-14">
-        <p className="label text-muted">Credits</p>
-        <h1 className="mt-2 text-3xl md:text-4xl">Credits</h1>
+        <p className="eyebrow">Credits</p>
+        <h1 className="mt-2 text-3xl">Credits</h1>
         <p className="mt-4 max-w-[62ch] text-muted">
           No stock photography is used on this site. Each piece shows its own colourway until{" "}
           {brand.name} uploads a photograph of it, so nothing on the catalogue is someone else&apos;s
@@ -45,9 +45,9 @@ export default function CreditsPage() {
                 <tr key={t.name} className="border-b border-line">
                   <th scope="row" className="py-3 pr-4 text-left font-normal">{t.name}</th>
                   <td className="py-3 pr-4 text-muted">{t.role}</td>
-                  <td className="py-3 pr-4 font-mono text-xs">{t.licence}</td>
+                  <td className="py-3 pr-4 price text-xs">{t.licence}</td>
                   <td className="py-3 text-right">
-                    <a href={t.href} className="link-underline" target="_blank" rel="noopener noreferrer">
+                    <a href={t.href} className="link-line" target="_blank" rel="noopener noreferrer">
                       Google Fonts
                     </a>
                   </td>

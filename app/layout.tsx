@@ -1,27 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Inter_Tight, IBM_Plex_Mono } from "next/font/google";
+import { Bodoni_Moda, Inter_Tight } from "next/font/google";
 import { brand } from "@/lib/brand";
 import { clothingStore } from "@/lib/jsonld";
 import { JsonLd } from "@/components/jsonld";
 import "./globals.css";
 
-const display = Fraunces({
+const display = Bodoni_Moda({
   subsets: ["latin"],
-  axes: ["SOFT", "WONK"],
-  variable: "--font-fraunces",
+  weight: ["400", "500"],
+  style: ["normal", "italic"],
+  variable: "--font-bodoni",
   display: "swap",
 });
 
 const sans = Inter_Tight({
   subsets: ["latin"],
   variable: "--font-inter-tight",
-  display: "swap",
-});
-
-const mono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-plex-mono",
   display: "swap",
 });
 
@@ -71,7 +65,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f7f2e7",
+  themeColor: "#f6f3ee",
   colorScheme: "light",
   width: "device-width",
   initialScale: 1,
@@ -79,7 +73,12 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-NG" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
+    <html lang="en-NG" className={`${display.variable} ${sans.variable}`}>
+      <head>
+        <noscript>
+          <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
+      </head>
       <body>
         {children}
         <JsonLd data={clothingStore()} />
