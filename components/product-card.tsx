@@ -34,7 +34,8 @@ export function ProductCard({ product, priority = false }: { product: Product; p
 
         <div className="mt-3 flex items-baseline justify-between gap-3">
           <p className="label text-[0.625rem] text-muted">
-            {product.category} · {product.audience}
+            {product.category}
+            <span className="hidden sm:inline"> · {product.audience}</span>
           </p>
           <p className="shrink-0 font-mono text-sm">{naira(product.price)}</p>
         </div>
