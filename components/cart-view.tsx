@@ -153,7 +153,7 @@ export function CartView({ paymentsReady }: { paymentsReady: boolean }) {
           <div className="mt-10">
             <h2 className="text-xl">Delivery details</h2>
             <p className="mt-1 text-sm text-muted">
-              We deliver nationwide from Surulere. Pickup is free at the studio.
+              We deliver nationwide from {brand.city}. Pickup is free at the studio.
             </p>
 
             <div className="mt-6 grid gap-6 sm:grid-cols-2">

@@ -65,7 +65,7 @@ export const metadata: Metadata = {
     follow: true,
     googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   },
-  icons: { icon: "/icon.svg", apple: "/icon.svg" },
+  icons: { icon: "/icon.svg" },
   other: { "geo.region": "NG-LA", "geo.placename": brand.city },
 };
 

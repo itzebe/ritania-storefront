@@ -1,3 +1,5 @@
+import { studioLabel } from "./brand";
+
 export type DeliveryZone = { id: string; label: string; fee: number; eta: string };
 
 export const deliveryZones: DeliveryZone[] = [
@@ -8,7 +10,7 @@ export const deliveryZones: DeliveryZone[] = [
   { id: "south-south", label: "Rivers, Delta, Edo, Akwa Ibom, Cross River", fee: 6000, eta: "3–4 working days" },
   { id: "southeast", label: "Enugu, Anambra, Imo, Abia, Ebonyi", fee: 6000, eta: "3–4 working days" },
   { id: "north", label: "Northern states (Kano, Kaduna, Plateau…)", fee: 7000, eta: "3–5 working days" },
-  { id: "pickup", label: "Pick up at the Surulere studio", fee: 0, eta: "Ready in 24 hours" },
+  { id: "pickup", label: `Pick up at the ${studioLabel}`, fee: 0, eta: "Ready in 24 hours" },
 ];
 
 export function findZone(id: string): DeliveryZone | undefined {

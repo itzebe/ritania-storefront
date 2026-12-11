@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { brand } from "@/lib/brand";
 import { naira } from "@/lib/money";
 import type { Product } from "@/lib/types";
 
@@ -12,7 +13,7 @@ export function ProductCard({ product, priority = false }: { product: Product; p
           {product.images[0] ? (
             <Image
               src={product.images[0]}
-              alt={`${product.name} — ${product.category.toLowerCase()} by ÀSÀ`}
+              alt={`${product.name} — ${product.category.toLowerCase()} by ${brand.name}`}
               fill
               sizes="(min-width: 1024px) 25vw, (min-width: 640px) 45vw, 90vw"
               priority={priority}

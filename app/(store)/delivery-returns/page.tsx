@@ -24,7 +24,7 @@ export default function DeliveryPage() {
             <p className="label text-muted">Shipping</p>
             <h1 className="mt-2 text-3xl md:text-4xl">Delivery &amp; returns</h1>
             <p className="mt-4 max-w-[34ch] text-muted">
-              Everything ships from Surulere. Lagos is next-day; the rest of Nigeria is two to five
+              Everything ships from {brand.city}. Lagos is next-day; the rest of Nigeria is two to five
               working days.
             </p>
             <a
@@ -91,7 +91,7 @@ export default function DeliveryPage() {
               </p>
               <p className="mt-3 text-sm text-muted">
                 Something wrong with a payment? Quote your order reference and{" "}
-                <a href={whatsappLink("Hello ÀSÀ, I need help with a payment.")} className="link-underline" target="_blank" rel="noopener noreferrer">
+                <a href={whatsappLink(`Hello ${brand.name}, I need help with a payment.`)} className="link-underline" target="_blank" rel="noopener noreferrer">
                   message the studio
                 </a>{" "}
                 — or{" "}

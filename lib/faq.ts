@@ -1,3 +1,5 @@
+import { brand, hasAddress } from "./brand";
+
 export const faqs = [
   {
     q: "How do I know which size to order?",
@@ -29,11 +31,13 @@ export const faqs = [
   },
   {
     q: "Is the fabric really hand-made?",
-    a: "The adire is hand-dyed in Abeokuta and the aso-oke is hand-woven in Iseyin. Because of that, colours vary slightly between pieces and no two lengths are identical.",
+    a: "Adire is hand-dyed and aso-oke is hand-woven, so colours vary slightly between pieces and no two lengths are identical. It is the reason a run is short.",
   },
   {
     q: "Do you have a shop I can visit?",
-    a: "The studio is at 12B Adeniran Ogunsanya Street, Surulere, Lagos, open Monday to Saturday from 10:00 to 19:00. Message ahead and we will set pieces aside for you to try.",
+    a: hasAddress
+      ? `The studio is at ${[brand.address.street, brand.address.locality, brand.address.region].filter(Boolean).join(", ")}${brand.hours ? `, open ${brand.hours}` : ""}. Message ahead and we will set pieces aside for you to try.`
+      : "There is no walk-in shop listed yet — message us on WhatsApp and we will arrange a fitting or send your order.",
   },
   {
     q: "How do I track my order?",

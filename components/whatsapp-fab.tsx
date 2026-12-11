@@ -1,9 +1,9 @@
-import { whatsappLink } from "@/lib/brand";
+import { brand, whatsappLink } from "@/lib/brand";
 
 export function WhatsAppFab() {
   return (
     <a
-      href={whatsappLink("Hello ÀSÀ, I would like to ask about a piece.")}
+      href={whatsappLink(`Hello ${brand.name}, I would like to ask about a piece.`)}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with us on WhatsApp"

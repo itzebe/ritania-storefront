@@ -1,7 +1,11 @@
-import { brand } from "./brand";
+import { brand, hasAddress, hasEmail, hasInstagram, instagramUrl } from "./brand";
 import type { Product } from "./types";
 
+/** Only states what is actually configured: no invented address, pin or opening hours. */
 export function clothingStore() {
+  const sameAs = [`https://wa.me/${brand.whatsapp}`];
+  if (hasInstagram) sameAs.push(instagramUrl);
+
   return {
     "@context": "https://schema.org",
     "@type": "ClothingStore",
@@ -14,24 +18,20 @@ export function clothingStore() {
     priceRange: "₦₦",
     currenciesAccepted: "NGN",
     paymentAccepted: "Card, Bank transfer, USSD",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: brand.address.street,
-      addressLocality: brand.address.locality,
-      addressRegion: brand.address.region,
-      postalCode: brand.address.postalCode,
-      addressCountry: brand.address.countryCode,
-    },
-    geo: { "@type": "GeoCoordinates", latitude: brand.geo.lat, longitude: brand.geo.lng },
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-        opens: "10:00",
-        closes: "19:00",
-      },
-    ],
-    sameAs: [brand.instagram, `https://wa.me/${brand.whatsapp}`],
+    ...(hasAddress
+      ? {
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: brand.address.street || undefined,
+            addressLocality: brand.address.locality || undefined,
+            addressRegion: brand.address.region || undefined,
+            postalCode: brand.address.postalCode || undefined,
+            addressCountry: brand.address.countryCode,
+          },
+        }
+      : {}),
+    ...(hasEmail ? { email: brand.email } : {}),
+    sameAs,
   };
 }
 

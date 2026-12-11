@@ -1,8 +1,8 @@
-# ÀSÀ Studio — storefront
+# Ritania by Nancy Imperio — storefront
 
-A complete, self-hosted clothing storefront for a small Lagos label: editorial storefront,
-working cart, Paystack checkout in Naira, and a password-protected product manager so the owner
-can add a piece and its price without touching code.
+A complete clothing storefront for a Lagos ready-to-wear label: editorial shop, working cart,
+Paystack checkout in Naira, and a password-protected product manager so the owner can add a piece
+and its price without touching code.
 
 Built with Next.js 16 (App Router), React 19, Tailwind CSS 4 and TypeScript. No paid services, no
 database, no card required to run or deploy.
@@ -18,7 +18,7 @@ database, no card required to run or deploy.
 | Product | `/product/[slug]` | Gallery, sizes, stock, accordions, related pieces, Product JSON-LD |
 | Bag | `/cart` | Line editing, delivery zone, customer details, Paystack or WhatsApp |
 | Receipt | `/order/[reference]` | Verifies the payment server-side, then shows the receipt |
-| About | `/about` | The studio, values, visiting address |
+| About | `/about` | The label, how ordering works, visiting address |
 | Size guide | `/size-guide` | Measurements in centimetres, how to measure |
 | Delivery & returns | `/delivery-returns` | Zones, fees, timings, return policy |
 | Questions | `/faq` | Ten real answers, also emitted as FAQPage schema |
@@ -55,8 +55,12 @@ Copy `.env.example` to `.env.local` for local work, and add the same keys in
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | `https://yourdomain.com` — used in canonicals, sitemap, JSON-LD |
 | `NEXT_PUBLIC_WHATSAPP` | Digits only, with country code: `2348012345678` |
-| `NEXT_PUBLIC_BRAND_NAME` | Short name, e.g. `ÀSÀ` |
-| `NEXT_PUBLIC_BRAND_NAME_FULL` | `ÀSÀ Studio` |
+| `NEXT_PUBLIC_BRAND_NAME` | Wordmark: `Ritania` |
+| `NEXT_PUBLIC_BRAND_BYLINE` | `by Nancy Imperio` |
+| `NEXT_PUBLIC_BRAND_NAME_FULL` | `Ritania by Nancy Imperio` |
+| `NEXT_PUBLIC_TAGLINE` | One line under the name in the footer |
+| `NEXT_PUBLIC_BRAND_ESTABLISHED` | Optional year, shown as "since 2019". Leave blank to hide |
+| `NEXT_PUBLIC_HOURS` | Optional: `Mon–Sat 10:00–19:00`. Leave blank to hide |
 | `NEXT_PUBLIC_EMAIL` | `hello@yourdomain.com` |
 | `NEXT_PUBLIC_INSTAGRAM` | Instagram handle |
 | `NEXT_PUBLIC_ADDRESS_STREET` / `_LOCALITY` / `_REGION` | Studio address |
@@ -70,7 +74,7 @@ Copy `.env.example` to `.env.local` for local work, and add the same keys in
 | `ADMIN_SESSION_SECRET` | Random 32+ characters; signs the admin cookie |
 | `PAYSTACK_SECRET_KEY` | `sk_live_…` or `sk_test_…` from your Paystack dashboard |
 | `GITHUB_TOKEN` | Fine-grained token with **Contents: Read and write** on this repo only |
-| `GITHUB_REPO` | `yourname/asa-studio` |
+| `GITHUB_REPO` | `yourname/ritania-storefront` |
 | `GITHUB_BRANCH` | `main` (default) |
 
 ---

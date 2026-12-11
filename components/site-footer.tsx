@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { brand, whatsappLink } from "@/lib/brand";
+import { brand, hasAddress, hasEmail, hasInstagram, instagramHandle, instagramUrl, whatsappLink } from "@/lib/brand";
 import { Newsletter } from "./newsletter";
 
 const shopLinks = [
@@ -13,7 +13,7 @@ const helpLinks = [
   { href: "/size-guide", label: "Size guide" },
   { href: "/delivery-returns", label: "Delivery & returns" },
   { href: "/faq", label: "Questions" },
-  { href: "/about", label: "The studio" },
+  { href: "/about", label: "The label" },
 ];
 
 export function SiteFooter() {
@@ -22,14 +22,22 @@ export function SiteFooter() {
       <div className="shell grid gap-12 py-16 md:grid-cols-12">
         <div className="md:col-span-4">
           <p className="font-display text-[2rem] leading-none">{brand.name}</p>
+          <p className="label mt-2 text-[0.625rem] text-muted">{brand.byline}</p>
           <p className="mt-4 max-w-[30ch] text-sm text-muted">{brand.tagline}</p>
-          <p className="mt-6 max-w-[34ch] text-sm text-ink-2">
-            {brand.address.street}
-            <br />
-            {brand.address.locality}, {brand.address.region}
-            <br />
-            {brand.hours}
-          </p>
+          {hasAddress ? (
+            <p className="mt-6 max-w-[34ch] text-sm text-ink-2">
+              {brand.address.street}
+              {brand.address.street ? <br /> : null}
+              {brand.address.locality}
+              {brand.address.locality ? `, ${brand.address.region}` : brand.address.region}
+              {brand.hours ? (
+                <>
+                  <br />
+                  {brand.hours}
+                </>
+              ) : null}
+            </p>
+          ) : null}
         </div>
 
         <nav aria-label="Shop" className="md:col-span-2">
@@ -66,16 +74,20 @@ export function SiteFooter() {
                 WhatsApp +{brand.whatsapp}
               </a>
             </li>
-            <li>
-              <a href={brand.instagram} className="link-underline" target="_blank" rel="noopener noreferrer">
-                Instagram
-              </a>
-            </li>
-            <li>
-              <a href={`mailto:${brand.email}`} className="link-underline">
-                {brand.email}
-              </a>
-            </li>
+            {hasInstagram ? (
+              <li>
+                <a href={instagramUrl} className="link-underline" target="_blank" rel="noopener noreferrer">
+                  Instagram {instagramHandle}
+                </a>
+              </li>
+            ) : null}
+            {hasEmail ? (
+              <li>
+                <a href={`mailto:${brand.email}`} className="link-underline">
+                  {brand.email}
+                </a>
+              </li>
+            ) : null}
           </ul>
           <Newsletter />
         </div>

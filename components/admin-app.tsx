@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { CATEGORIES, type Order, type Product } from "@/lib/types";
 import { naira } from "@/lib/money";
+import { brand } from "@/lib/brand";
 import { slugify } from "@/lib/slug";
 
 type Draft = {
@@ -206,7 +207,7 @@ export function AdminApp({ writable }: { writable: boolean }) {
         <div className="shell flex h-16 items-center justify-between gap-4">
           <div className="flex items-baseline gap-3">
             <Link href="/" className="font-display text-[1.5rem] leading-none">
-              ÀSÀ
+              {brand.name}
             </Link>
             <span className="label text-muted">Product manager</span>
           </div>

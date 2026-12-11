@@ -47,8 +47,8 @@ export default async function HomePage() {
               <span className="italic text-clay">shape.</span>
             </h1>
             <p className="mt-6 max-w-[36ch] text-lg text-ink-2 enter enter-2">
-              Small-run ready-to-wear in adire, aso-oke and hand-dyed cotton — cut in Surulere,
-              worn from Lekki to Abuja.
+              Small-run ready-to-wear in adire, aso-oke and hand-dyed cotton — from Lagos, worn
+              from Lekki to Abuja.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3 enter enter-3">
               <Link href="/shop" className="btn btn-solid">
@@ -65,7 +65,7 @@ export default async function HomePage() {
             </div>
             <dl className="mt-10 grid max-w-sm grid-cols-3 gap-4 border-t border-line pt-5">
               {[
-                ["Cut in", "Lagos"],
+                ["Based in", "Lagos"],
                 ["Ships", "Nationwide"],
                 ["Payment", "Card · Transfer"],
               ].map(([k, v]) => (
@@ -82,7 +82,7 @@ export default async function HomePage() {
               <div className="card-media aspect-[4/5] md:aspect-[5/6]">
                 <Image
                   src="/uploads/hero.jpg"
-                  alt="Model wearing an ÀSÀ one-shoulder dress in a hand-printed blue and coral cotton, photographed against a warm ochre wall in Lagos"
+                  alt={`Model wearing a ${brand.name} one-shoulder dress in hand-printed blue and coral cotton`}
                   fill
                   priority
                   sizes="(min-width: 768px) 58vw, 100vw"
@@ -92,7 +92,7 @@ export default async function HomePage() {
               <figcaption className="absolute -bottom-6 left-0 max-w-[19rem] border border-line bg-paper p-4 md:-bottom-8 md:left-6">
                 <p className="label text-[0.5625rem] text-clay">Plate 01</p>
                 <p className="mt-1.5 text-sm leading-snug">
-                  Ìtàn one-shoulder dress, hand-printed in Abeokuta.
+                  Ìtàn one-shoulder dress, hand-printed cotton.
                 </p>
                 <Link href="/product/itan-print-maxi" className="label mt-2 inline-block text-[0.5625rem] link-underline">
                   View the piece
@@ -178,20 +178,19 @@ export default async function HomePage() {
             />
           </div>
           <div className="flex flex-col justify-center px-6 py-14 sm:px-10 md:px-14 lg:px-20">
-            <p className="label text-paper/60">The studio</p>
+            <p className="label text-paper/60">The label</p>
             <h2 className="mt-4 font-display text-3xl md:text-4xl">
               The cloth comes
               <br />
               before the design.
             </h2>
             <p className="mt-6 max-w-[42ch] text-paper/80">
-              We buy adire from dyers in Abeokuta and aso-oke from weavers in Iseyin, then cut to what
-              the cloth wants to be. That is why a run is twenty pieces, not two thousand — and why
-              nothing is restocked in quite the same colour.
+              Adire, aso-oke and hand-dyed cotton, cut to what the cloth wants to be. Pieces come in
+              short runs — when a run is gone, the colour rarely comes back the same.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/about" className="btn border-paper bg-paper text-ink hover:border-paper hover:bg-transparent hover:text-paper">
-                Read the studio story
+                Read the label story
               </Link>
               <Link href="/shop" className="btn border-paper/40 text-paper hover:border-paper hover:bg-paper hover:text-ink">
                 See what is in stock
@@ -218,7 +217,7 @@ export default async function HomePage() {
         </ol>
         <p className="mt-10 text-sm text-muted">
           Prefer to talk first?{" "}
-          <a href={whatsappLink("Hello ÀSÀ, I would like to order.")} className="link-underline" target="_blank" rel="noopener noreferrer">
+          <a href={whatsappLink(`Hello ${brand.name}, I would like to order.`)} className="link-underline" target="_blank" rel="noopener noreferrer">
             Message the studio on WhatsApp
           </a>{" "}
           — a person replies, usually within the hour.
@@ -231,13 +230,12 @@ export default async function HomePage() {
           <div className="md:col-span-8">
             <h2 className="text-2xl md:text-3xl">Not your size on the rail?</h2>
             <p className="mt-3 max-w-[52ch] text-muted">
-              We cut to measure in the Surulere studio. Send your measurements on WhatsApp and we
-              will quote you in a day.
+              We cut to measure. Send your measurements on WhatsApp and we will quote you in a day.
             </p>
           </div>
           <div className="md:col-span-4 md:text-right">
             <a
-              href={whatsappLink("Hello ÀSÀ, I would like a made-to-measure piece.")}
+              href={whatsappLink(`Hello ${brand.name}, I would like a made-to-measure piece.`)}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-solid"

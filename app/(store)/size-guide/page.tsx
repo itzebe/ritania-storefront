@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/jsonld";
 import { breadcrumbs } from "@/lib/jsonld";
-import { whatsappLink } from "@/lib/brand";
+import { brand, whatsappLink } from "@/lib/brand";
 
 export const metadata: Metadata = {
   title: "Size guide",
   description:
-    "Measurements in centimetres for every ÀSÀ size from XS to XL, how to measure yourself, and what to do if you are between sizes.",
+    `Measurements in centimetres for every ${brand.name} size from XS to XL, how to measure yourself, and what to do if you are between sizes.`,
   alternates: { canonical: "/size-guide" },
 };
 
@@ -40,7 +40,7 @@ export default function SizeGuidePage() {
                 choose for you.
               </p>
               <a
-                href={whatsappLink("Hello ÀSÀ, here are my measurements — which size should I take?")}
+                href={whatsappLink(`Hello ${brand.name}, here are my measurements — which size should I take?`)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-line mt-4"

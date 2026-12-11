@@ -3,57 +3,66 @@ import Image from "next/image";
 import Link from "next/link";
 import { JsonLd } from "@/components/jsonld";
 import { breadcrumbs } from "@/lib/jsonld";
-import { brand, whatsappLink } from "@/lib/brand";
+import { brand, hasAddress, hasEmail, hasInstagram, instagramHandle, instagramUrl, whatsappLink } from "@/lib/brand";
 
 export const metadata: Metadata = {
-  title: "The studio",
-  description:
-    "ÀSÀ is a Lagos ready-to-wear label working with adire from Abeokuta and aso-oke from Iseyin. Small runs, cut and sewn in Surulere.",
+  title: "The label",
+  description: `${brand.nameFull} is a ready-to-wear label in ${brand.city}, ${brand.country}. Sizes and measurements written down, prices in Naira, delivery nationwide.`,
   alternates: { canonical: "/about" },
 };
 
-const values = [
+const promises = [
   {
     n: "01",
-    title: "Cloth first",
-    body: "We buy fabric before we draw a collection. Adire from dyers in Abeokuta, aso-oke from weavers in Iseyin, cotton poplin from Balogun market. The cloth decides the cut.",
+    title: "Sizes written down",
+    body: "Every piece lists the sizes it comes in and the body measurements behind them, in centimetres. No guessing from a photo.",
   },
   {
     n: "02",
-    title: "Small runs",
-    body: "Twenty pieces, sometimes ten. Enough to keep the studio busy, small enough that nothing ends up in a landfill in another country.",
+    title: "Made to measure",
+    body: "If your size is not on the rail, send your measurements on WhatsApp and we will cut it to you.",
   },
   {
     n: "03",
-    title: "Cut for real bodies",
-    body: "XS to XL as standard, made to measure at no extra cost. The fit is closer at the shoulder and roomier at the hip than European sizing.",
+    title: "Pay how you like",
+    body: "Card, bank transfer or USSD on the page, or order on WhatsApp and pay on transfer as before.",
   },
   {
     n: "04",
-    title: "Paid properly",
-    body: "Cutters, beaders and tailors in the studio are paid weekly, not per piece. It is slower and it costs more, and it is the only way we want to work.",
+    title: "Delivered nationwide",
+    body: "Lagos in one to two working days, the rest of Nigeria in two to five, with a tracking message the day it leaves.",
   },
+];
+
+const atAGlance = [
+  { term: "Sizes", detail: "XS – XL, plus made to measure" },
+  { term: "Delivery", detail: "Nationwide in Nigeria" },
+  { term: "Payment", detail: "Card, transfer, USSD" },
+  { term: "Orders", detail: "On the site or on WhatsApp" },
 ];
 
 export default function AboutPage() {
   return (
     <>
-      <JsonLd data={breadcrumbs([{ name: "Home", href: "/" }, { name: "The studio", href: "/about" }])} />
+      <JsonLd data={breadcrumbs([{ name: "Home", href: "/" }, { name: "The label", href: "/about" }])} />
 
       <section className="shell py-14">
         <div className="grid gap-10 md:grid-cols-12 md:items-end">
           <div className="md:col-span-7">
-            <p className="label text-muted">Since {brand.established} · {brand.city}</p>
+            <p className="label text-muted">
+              The label · {brand.city}
+              {brand.established ? ` · since ${brand.established}` : ""}
+            </p>
             <h1 className="mt-3 text-display">
-              A small studio
+              Made to be worn,
               <br />
-              in Surulere.
+              not saved for.
             </h1>
           </div>
           <div className="md:col-span-5 md:pb-3">
             <p className="text-lg text-ink-2">
-              We make clothes for people who already know what suits them — and for people still
-              working it out. Both are welcome.
+              {brand.name} is {brand.byline.replace(/^by /, "")}&apos;s ready-to-wear label. Clothes
+              for a real week — work, church, owambe, the school run.
             </p>
           </div>
         </div>
@@ -71,28 +80,22 @@ export default function AboutPage() {
           </div>
           <div className="md:col-span-5">
             <p className="text-ink-2">
-              ÀSÀ began with three tailors, one industrial machine and a market stall&apos;s worth of
-              adire. The first collection was fourteen dresses sold entirely through WhatsApp. Nine
-              years later the studio is bigger, the runs are still small, and most customers still
-              arrive through a message rather than a search.
+              Until now the collection lived in WhatsApp threads and screenshots: ask for the price,
+              wait for a reply, send a transfer, hope the size is still there. This site is the same
+              catalogue with the answers written down — sizes, measurements, what is left in the run.
             </p>
             <p className="mt-4 text-ink-2">
-              What has not changed: we buy the cloth first, we cut in the studio, and we would rather
-              make twenty pieces properly than two thousand quickly.
+              What has not changed: it is still a person on the other end of the message. If
+              something is not clear, ask.
             </p>
-            <dl className="mt-8 grid grid-cols-3 gap-4 border-t border-line pt-5">
-              <div>
-                <dt className="label text-[0.5625rem] text-muted">Since</dt>
-                <dd className="mt-1 font-display text-xl">{brand.established}</dd>
-              </div>
-              <div>
-                <dt className="label text-[0.5625rem] text-muted">In the studio</dt>
-                <dd className="mt-1 font-display text-xl">11</dd>
-              </div>
-              <div>
-                <dt className="label text-[0.5625rem] text-muted">Pieces per run</dt>
-                <dd className="mt-1 font-display text-xl">20</dd>
-              </div>
+
+            <dl className="mt-8 divide-y divide-line border-y border-line">
+              {atAGlance.map((row) => (
+                <div key={row.term} className="flex items-baseline justify-between gap-4 py-3">
+                  <dt className="label text-[0.5625rem] text-muted">{row.term}</dt>
+                  <dd className="text-right text-sm">{row.detail}</dd>
+                </div>
+              ))}
             </dl>
           </div>
         </div>
@@ -100,11 +103,11 @@ export default function AboutPage() {
 
       <section className="border-y border-line bg-paper-2/50">
         <div className="shell grid gap-8 py-16 sm:grid-cols-2 lg:grid-cols-4">
-          {values.map((v) => (
-            <div key={v.n}>
-              <p className="label text-clay">{v.n}</p>
-              <h2 className="mt-3 text-xl">{v.title}</h2>
-              <p className="mt-2 text-sm text-muted">{v.body}</p>
+          {promises.map((p) => (
+            <div key={p.n}>
+              <p className="label text-clay">{p.n}</p>
+              <h2 className="mt-3 text-xl">{p.title}</h2>
+              <p className="mt-2 text-sm text-muted">{p.body}</p>
             </div>
           ))}
         </div>
@@ -113,44 +116,68 @@ export default function AboutPage() {
       <section className="shell py-16">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-5">
-            <p className="label text-muted">Visit</p>
-            <h2 className="mt-2 text-2xl">The studio is open.</h2>
+            <p className="label text-muted">{hasAddress ? "Visit" : "Talk to us"}</p>
+            <h2 className="mt-2 text-2xl">
+              {hasAddress ? "Come and try pieces on." : "Message the label."}
+            </h2>
             <p className="mt-4 text-muted">
-              Come and try pieces on. Message ahead and we will set aside your size, or bring the
-              cloth you want us to work with.
+              {hasAddress
+                ? "Message ahead and we will set aside your size, or bring the cloth you want us to work with."
+                : "Sizing, fabric, delivery, or a piece you saw somewhere else — send a message and a person will answer."}
             </p>
-            <address className="mt-6 not-italic leading-relaxed">
-              {brand.address.street}
-              <br />
-              {brand.address.locality}, {brand.address.region}
-              <br />
-              {brand.hours}
-            </address>
+
+            {hasAddress ? (
+              <address className="mt-6 not-italic leading-relaxed">
+                {brand.address.street}
+                {brand.address.street ? <br /> : null}
+                {brand.address.locality}
+                {brand.address.locality ? `, ${brand.address.region}` : brand.address.region}
+                {brand.hours ? (
+                  <>
+                    <br />
+                    {brand.hours}
+                  </>
+                ) : null}
+              </address>
+            ) : null}
+
             <div className="mt-6 flex flex-wrap gap-3">
+              {hasAddress ? (
+                <a
+                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                    [brand.address.street, brand.address.locality, brand.address.region].filter(Boolean).join(", "),
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-line"
+                >
+                  Open in Maps
+                </a>
+              ) : null}
               <a
-                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-                  `${brand.address.street}, ${brand.address.locality}, ${brand.address.region}`,
-                )}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-line"
-              >
-                Open in Maps
-              </a>
-              <a
-                href={whatsappLink(`Hello ${brand.name}, I would like to visit the studio.`)}
+                href={whatsappLink(`Hello ${brand.name}, I have a question about a piece.`)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-solid"
               >
-                Book a visit
+                Message on WhatsApp
               </a>
+              {hasInstagram ? (
+                <a href={instagramUrl} target="_blank" rel="noopener noreferrer" className="btn btn-line">
+                  {instagramHandle}
+                </a>
+              ) : null}
+              {hasEmail ? (
+                <a href={`mailto:${brand.email}`} className="btn btn-line">
+                  {brand.email}
+                </a>
+              ) : null}
             </div>
           </div>
           <div className="relative aspect-[4/3] md:col-span-7">
             <Image
               src="/uploads/studio-shop.jpg"
-              alt="Finished pieces on the rail at the studio entrance in Surulere"
+              alt="Finished pieces on the rail"
               fill
               sizes="(min-width: 768px) 58vw, 100vw"
               className="object-cover"
@@ -161,7 +188,7 @@ export default function AboutPage() {
 
       <section className="shell pb-8">
         <div className="flex flex-col items-start justify-between gap-4 border-t border-line pt-8 sm:flex-row sm:items-center">
-          <p className="text-muted">Ready to see what is in the studio right now?</p>
+          <p className="text-muted">Ready to see what is in stock right now?</p>
           <Link href="/shop" className="btn btn-solid">
             Shop the collection
           </Link>

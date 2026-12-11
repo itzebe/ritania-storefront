@@ -31,8 +31,9 @@ export function AdminLogin({ configured }: { configured: boolean }) {
   return (
     <div className="grid min-h-screen lg:grid-cols-2">
       <div className="flex flex-col justify-between px-[clamp(1.25rem,6vw,5rem)] py-10">
-        <Link href="/" className="font-display text-[1.75rem] leading-none">
-          ÀSÀ
+        <Link href="/" className="flex items-baseline gap-2">
+          <span className="font-display text-[1.75rem] leading-none">{brand.name}</span>
+          <span className="label text-[0.5625rem] text-muted">{brand.byline}</span>
         </Link>
 
         <div className="w-full max-w-sm py-12">
@@ -73,7 +74,8 @@ export function AdminLogin({ configured }: { configured: boolean }) {
         </div>
 
         <p className="label text-[0.625rem] text-muted">
-          {brand.address.street} · {brand.address.locality} · {brand.hours}
+          {[brand.address.street, brand.address.locality, brand.hours].filter(Boolean).join(" · ") ||
+            brand.nameFull}
         </p>
       </div>
 

@@ -45,10 +45,12 @@ export function SiteHeader() {
         }`}
       >
         <div className="shell flex h-[4.25rem] items-center justify-between gap-6">
-          <Link href="/" className="group flex items-baseline gap-2" aria-label={`${brand.name} home`}>
-            <span className="font-display text-[1.7rem] leading-none tracking-[0.02em]">{brand.name}</span>
+          <Link href="/" className="group flex items-baseline gap-2.5" aria-label={`${brand.nameFull} home`}>
+            <span className="font-display text-[1.5rem] leading-none tracking-[0.01em] sm:text-[1.7rem]">
+              {brand.name}
+            </span>
             <span className="label hidden text-[0.5625rem] text-muted transition-colors group-hover:text-clay sm:inline">
-              Lagos
+              {brand.byline}
             </span>
           </Link>
 

@@ -1,5 +1,5 @@
 import { getProducts } from "@/lib/products";
-import { brand } from "@/lib/brand";
+import { brand, hasAddress, hasEmail } from "@/lib/brand";
 import { deliveryZones, FREE_DELIVERY_THRESHOLD } from "@/lib/shipping";
 import { faqs } from "@/lib/faq";
 import { naira } from "@/lib/money";
@@ -26,12 +26,15 @@ export async function GET() {
 
 > ${brand.description}
 
-${brand.nameFull} is a ready-to-wear label in ${brand.address.locality}, ${brand.city}, ${brand.country}.
-Everything is cut and sewn in the studio in small runs (20 pieces or fewer).
+${brand.nameFull} is a ready-to-wear label in ${[brand.address.locality, brand.city, brand.country].filter(Boolean).join(", ")}.
+Pieces come in short runs and are listed with their sizes, measurements and what is left in stock.
 Prices are in Nigerian Naira (NGN). Payment is by card, bank transfer or USSD through Paystack.
-Delivery is nationwide within Nigeria only.
-Studio: ${brand.address.street}, ${brand.address.locality}, ${brand.address.region}. Open ${brand.hours}.
-Contact: WhatsApp +${brand.whatsapp}, email ${brand.email}.
+Delivery is nationwide within Nigeria only.${
+  hasAddress
+    ? `\nStudio: ${[brand.address.street, brand.address.locality, brand.address.region].filter(Boolean).join(", ")}${brand.hours ? `. Open ${brand.hours}` : ""}.`
+    : ""
+}
+Contact: WhatsApp +${brand.whatsapp}${hasEmail ? `, email ${brand.email}` : ""}.
 
 ## Catalogue (${products.length} pieces)
 

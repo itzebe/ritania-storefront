@@ -3,7 +3,7 @@ import Link from "next/link";
 import { paystackConfigured, verifyTransaction } from "@/lib/paystack";
 import { recordOrder } from "@/lib/orders";
 import { naira } from "@/lib/money";
-import { brand, whatsappLink } from "@/lib/brand";
+import { brand, studioLabel, whatsappLink } from "@/lib/brand";
 import { ClearCart } from "@/components/clear-cart";
 import type { Customer, Order, OrderItem } from "@/lib/types";
 
@@ -181,7 +181,7 @@ export default async function OrderPage({
             </address>
             <p className="mt-5 border-t border-line pt-4 text-sm text-muted">
               {order.deliveryZone.toLowerCase().includes("pick up") || order.delivery === 0
-                ? "Ready for pickup at the Surulere studio within 24 hours."
+                ? `Ready for pickup at the ${studioLabel} within 24 hours.`
                 : "Lagos orders arrive in 1–2 working days; nationwide in 2–5. You will get a tracking number on WhatsApp."}
             </p>
           </div>

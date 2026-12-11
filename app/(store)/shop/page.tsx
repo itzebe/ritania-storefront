@@ -5,14 +5,14 @@ import { ProductCard } from "@/components/product-card";
 import { ShopControls } from "@/components/shop-controls";
 import { JsonLd } from "@/components/jsonld";
 import { breadcrumbs, itemList } from "@/lib/jsonld";
-import { whatsappLink } from "@/lib/brand";
+import { brand, whatsappLink } from "@/lib/brand";
 
 export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Shop all pieces",
   description:
-    "The full ÀSÀ collection: adire dresses, aso-oke two-piece sets, occasion gowns and wraps. Prices in Naira, delivered nationwide from Lagos.",
+    `The full ${brand.name} collection: dresses, two-piece sets, tops and occasion pieces. Prices in Naira, delivered nationwide from Lagos.`,
   alternates: { canonical: "/shop" },
 };
 
@@ -73,7 +73,7 @@ export default async function ShopPage({
                 See all pieces
               </Link>
               <a
-                href={whatsappLink("Hello ÀSÀ, I am looking for a specific piece.")}
+                href={whatsappLink(`Hello ${brand.name}, I am looking for a specific piece.`)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-line"

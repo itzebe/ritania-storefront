@@ -3,7 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { naira } from "@/lib/money";
-import { whatsappLink } from "@/lib/brand";
+import { brand, whatsappLink } from "@/lib/brand";
 
 export type Line = {
   id: string;
@@ -280,7 +280,7 @@ function CartDrawer() {
             </Link>
             <a
               href={whatsappLink(
-                `Hello ${"ÀSÀ"} — I would like to order:\n` +
+                `Hello ${brand.name} — I would like to order:\n` +
                   lines.map((l) => `• ${l.name} (size ${l.size}) x${l.qty} — ${naira(l.price * l.qty)}`).join("\n") +
                   `\nSubtotal: ${naira(subtotal)}`,
               )}
