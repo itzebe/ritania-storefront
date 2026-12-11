@@ -10,7 +10,7 @@ import { brand, whatsappLink } from "@/lib/brand";
 
 export function CartView({ paymentsReady }: { paymentsReady: boolean }) {
   const { lines, subtotal, setQty, remove, count } = useCart();
-  const [zoneId, setZoneId] = useState("lagos-mainland");
+  const [zoneId, setZoneId] = useState(deliveryZones[0].id);
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -23,7 +23,7 @@ export function CartView({ paymentsReady }: { paymentsReady: boolean }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
-  const zone = findZone(zoneId) ?? deliveryZones[1];
+  const zone = findZone(zoneId) ?? deliveryZones[0];
   const delivery = lines.length === 0 ? 0 : zone.fee;
   const total = subtotal + delivery;
 
