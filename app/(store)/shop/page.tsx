@@ -48,8 +48,8 @@ export default async function ShopPage({
               {category ? category : q ? `Results for “${q}”` : "All pieces"}
             </h1>
             <p className="mt-3 max-w-[52ch] text-muted">
-              Every piece is cut in the Lagos studio in runs of twenty or fewer. Sizes run XS–XL
-              unless noted; the size guide has measurements in centimetres.
+              Every piece is listed with the sizes it comes in and what is left in stock. Sizes
+              run XS–XL unless noted; the size guide has the measurements in centimetres.
             </p>
           </div>
           <Link href="/size-guide" className="label link-underline shrink-0">

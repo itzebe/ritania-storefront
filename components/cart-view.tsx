@@ -71,7 +71,7 @@ export function CartView({ paymentsReady }: { paymentsReady: boolean }) {
           <p className="label text-muted">Your bag</p>
           <h1 className="mt-3 text-3xl">Empty, for now.</h1>
           <p className="mt-3 text-muted">
-            Pieces are cut in runs of twenty or fewer. When a size is gone, it is usually gone.
+            We work in small runs. When a size is gone, it is usually gone.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link href="/shop" className="btn btn-solid">

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { brand, hasAddress, hasEmail, hasInstagram, instagramHandle, instagramUrl, whatsappLink } from "@/lib/brand";
+import { paystackConfigured } from "@/lib/paystack";
 import { Newsletter } from "./newsletter";
 
 const shopLinks = [
@@ -17,6 +18,7 @@ const helpLinks = [
 ];
 
 export function SiteFooter() {
+  const paymentsReady = paystackConfigured();
   return (
     <footer className="mt-24 border-t border-line bg-paper-2/60">
       <div className="shell grid gap-12 py-16 md:grid-cols-12">
@@ -98,7 +100,11 @@ export function SiteFooter() {
           <p className="label text-[0.625rem]">
             © {new Date().getFullYear()} {brand.nameFull} · Prices in Naira (NGN)
           </p>
-          <p className="label text-[0.625rem]">Secured by Paystack · Visa · Mastercard · Verve · Transfer · USSD</p>
+          <p className="label text-[0.625rem]">
+            {paymentsReady
+              ? "Secured by Paystack · Visa · Mastercard · Verve · Transfer · USSD"
+              : "Order on WhatsApp · delivery nationwide"}
+          </p>
           <p className="label text-[0.625rem]">
             <Link href="/credits" className="hover:text-clay">
               Image credits

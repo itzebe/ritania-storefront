@@ -23,7 +23,7 @@ export const faqs = [
   },
   {
     q: "Will sold-out pieces come back?",
-    a: "Usually not in the same cloth. We cut in runs of twenty or fewer and buy fabric in small batches, so a sold-out print rarely returns. If a piece is sold out, ask us — we can often cut it to measure.",
+    a: "Usually not in the same cloth. We work in small runs and buy fabric in small batches, so a sold-out print rarely returns. If a piece is sold out, ask us — we can often cut it to measure.",
   },
   {
     q: "Can you make a piece to my measurements?",
