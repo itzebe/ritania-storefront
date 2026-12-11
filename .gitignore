@@ -11,3 +11,6 @@ next-env.d.ts
 .vercel
 npm-debug.log*
 .qa/
+
+# Agent notes stay local
+.openhands/
