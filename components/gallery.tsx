@@ -2,8 +2,9 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { GarmentPlate } from "@/components/garment-plate";
 
-export function Gallery({ images, name }: { images: string[]; name: string }) {
+export function Gallery({ images, name, colours = [], category }: { images: string[]; name: string; colours?: string[]; category: string }) {
   const [active, setActive] = useState(0);
   const current = images[active] ?? images[0];
 
@@ -21,9 +22,7 @@ export function Gallery({ images, name }: { images: string[]; name: string }) {
             className="object-cover"
           />
         ) : (
-          <div className="flex h-full items-center justify-center p-8 text-center">
-            <span className="font-display text-2xl text-muted">{name}</span>
-          </div>
+          <GarmentPlate colours={colours} category={category} variant="hero" />
         )}
       </div>
 

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { JsonLd } from "@/components/jsonld";
 import { breadcrumbs } from "@/lib/jsonld";
@@ -15,7 +14,7 @@ import {
 
 export const metadata: Metadata = {
   title: "The label",
-  description: `${brand.nameFull} is a ready-to-wear label in ${brand.city}, ${brand.country}, selling online with delivery nationwide.`,
+  description: `${brand.nameFull} is a menswear label in ${brand.city}, ${brand.country}: quiet luxury in wool, linen and cotton, sold online with delivery nationwide.`,
   alternates: { canonical: "/about" },
 };
 
@@ -23,7 +22,7 @@ const promises = [
   {
     n: "01",
     title: "Sizes on every piece",
-    body: "Each listing shows the sizes it comes in and what is left. Ask for the measurements of any piece and we send them before you pay.",
+    body: "Trousers are listed by waist, shirts and sets by S–XXL. Ask for the measurements of any piece and we send them before you pay.",
   },
   {
     n: "02",
@@ -43,7 +42,8 @@ const promises = [
 ];
 
 const atAGlance = [
-  { term: "Sizes", detail: "XS – XL, or one size" },
+  { term: "Sizes", detail: "Waist 30–38, S–XXL" },
+  { term: "Cloth", detail: "Wool, linen, cotton" },
   { term: "Delivery", detail: "Nationwide in Nigeria" },
   { term: "Payment", detail: "Card, transfer, USSD" },
   { term: "Orders", detail: "On the site or on WhatsApp" },
@@ -62,35 +62,41 @@ export default function AboutPage() {
               {brand.established ? ` · since ${brand.established}` : ""}
             </p>
             <h1 className="mt-3 text-display">
-              Made to be worn,
+              Dressed quietly.
               <br />
-              not saved for.
+              Worn properly.
             </h1>
           </div>
           <div className="md:col-span-5 md:pb-3">
             <p className="text-lg text-ink-2">
-              {brand.name} is {brand.byline.replace(/^by /, "")}&apos;s ready-to-wear label. Clothes
-              for a real week — work, church, owambe, the school run.
+              {brand.name} is {brand.byline.replace(/^by /, "")}&apos;s menswear label: quiet luxury
+              for a real week — the office, a wedding, church, a Friday night.
             </p>
           </div>
         </div>
 
         <div className="mt-12 grid gap-8 md:grid-cols-12">
-          <div className="relative aspect-[4/3] md:col-span-7 md:aspect-[16/11]">
-            <Image
-              src="/uploads/adire-stack.jpg"
-              alt="A stack of hand-dyed adire cloth in indigo, rust and green"
-              fill
-              priority
-              sizes="(min-width: 768px) 58vw, 100vw"
-              className="object-cover"
-            />
+          <div className="md:col-span-7">
+            <div className="flex aspect-[4/3] flex-col justify-between border border-line bg-paper-2 p-6 md:aspect-[16/11] md:p-8">
+              <p className="label text-[0.5625rem] text-muted">The house</p>
+              <p className="font-display text-[4.5rem] leading-none text-ink/15 md:text-[7rem]" aria-hidden="true">
+                {brand.name}
+              </p>
+              <p className="label text-[0.5625rem] text-muted">
+                {brand.city} · since {brand.established}
+              </p>
+            </div>
           </div>
           <div className="md:col-span-5">
             <p className="text-ink-2">
               Until now the collection lived in WhatsApp threads and screenshots: ask for the price,
               wait for a reply, send a transfer, hope the size is still there. This site is the same
               catalogue with the answers written down — the sizes, what is left, and how to pay.
+            </p>
+            <p className="mt-4 text-ink-2">
+              What we sell is deliberately plain: wool trousers that hold a crease, linen that
+              breathes in Lagos heat, poplin that presses sharp. No prints, no logos — the cut and
+              the cloth are meant to do the talking.
             </p>
             <p className="mt-4 text-ink-2">
               We are online only — there is no shop to walk into. You order here or on WhatsApp, and
@@ -160,14 +166,12 @@ export default function AboutPage() {
               No walk-in shop — orders are taken online and sent by courier or waybill.
             </p>
           </div>
-          <div className="relative aspect-[4/3] md:col-span-7">
-            <Image
-              src="/uploads/editorial-street.jpg"
-              alt="A model wearing a Ritania piece on the street"
-              fill
-              sizes="(min-width: 768px) 58vw, 100vw"
-              className="object-cover"
-            />
+          <div className="md:col-span-7">
+            <div className="flex aspect-[4/3] items-end bg-ink p-6 text-paper md:p-8">
+              <p className="font-display text-2xl leading-snug md:text-3xl">
+                “If it needs a logo to be noticed, it is not for us.”
+              </p>
+            </div>
           </div>
         </div>
       </section>

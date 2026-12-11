@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProducts, getProductBySlug, relatedProducts } from "@/lib/products";
@@ -74,7 +73,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
         <div className="mt-6 grid gap-10 pb-16 md:grid-cols-12 md:gap-12">
           <div className="md:col-span-7">
-            <Gallery images={product.images} name={product.name} />
+            <Gallery images={product.images} name={product.name} colours={product.colours} category={product.category} />
           </div>
 
           <div className="md:col-span-5">
@@ -178,21 +177,17 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       <section className="shell pb-16">
         <div className="relative overflow-hidden bg-moss text-paper">
           <div className="grid items-center gap-0 md:grid-cols-2">
-            <div className="relative aspect-[4/3] md:aspect-[16/11]">
-              <Image
-                src="/uploads/adire-stack.jpg"
-                alt="A stack of hand-dyed adire cloth in indigo, rust and green"
-                fill
-                sizes="(min-width: 768px) 50vw, 100vw"
-                className="object-cover"
-              />
+            <div className="flex aspect-[4/3] items-end border-b border-paper/20 p-6 md:aspect-[16/11] md:border-b-0 md:border-r md:p-8">
+              <p className="font-display text-[3.5rem] leading-none text-paper/20 md:text-[5rem]" aria-hidden="true">
+                {brand.name}
+              </p>
             </div>
             <div className="px-6 py-10 sm:px-10">
               <p className="label text-paper/60">Made in small runs</p>
               <h2 className="mt-3 font-display text-2xl">The same cloth rarely comes twice.</h2>
               <p className="mt-3 max-w-[40ch] text-sm text-paper/80">
-                When a run sells out we do not reorder the print. If you love a piece, take the size
-                now — or ask us to cut it to measure.
+                When a run sells out we do not reorder the cloth. If you want a piece, take the size
+                now — or ask us whether it can be made again.
               </p>
             </div>
           </div>

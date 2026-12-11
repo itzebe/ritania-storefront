@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { brand } from "@/lib/brand";
@@ -79,17 +78,12 @@ export function AdminLogin({ configured }: { configured: boolean }) {
         </p>
       </div>
 
-      <div className="relative hidden border-l border-line lg:block">
-        <Image
-          src="/uploads/adire-stack.jpg"
-          alt="A stack of hand-dyed adire cloth"
-          fill
-          priority
-          sizes="50vw"
-          className="object-cover"
-        />
-        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/85 to-transparent p-10">
-          <p className="font-display text-2xl text-paper">The rail, as it stands today.</p>
+      <div className="relative hidden border-l border-line bg-moss lg:block">
+        <div className="flex h-full flex-col justify-between p-10">
+          <p className="label text-paper/60">Private</p>
+          <p className="font-display text-3xl leading-snug text-paper">
+            Add a piece, change a price, mark a size sold out.
+          </p>
         </div>
       </div>
     </div>

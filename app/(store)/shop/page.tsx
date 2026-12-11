@@ -48,8 +48,8 @@ export default async function ShopPage({
               {category ? category : q ? `Results for “${q}”` : "All pieces"}
             </h1>
             <p className="mt-3 max-w-[52ch] text-muted">
-              Every piece is listed with the sizes it comes in and what is left in stock. Sizes
-              run XS–XL unless noted; ask us for the measurements of any piece.
+              Every piece is listed with the sizes it comes in and what is left in stock. Trousers
+              run 30–38, shirts and sets S–XXL; ask us for the measurements of any piece.
             </p>
           </div>
           <Link href="/size-guide" className="label link-underline shrink-0">

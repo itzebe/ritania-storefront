@@ -3,6 +3,7 @@ import Link from "next/link";
 import { brand } from "@/lib/brand";
 import { naira } from "@/lib/money";
 import type { Product } from "@/lib/types";
+import { GarmentPlate } from "@/components/garment-plate";
 
 export function ProductCard({ product, priority = false }: { product: Product; priority?: boolean }) {
   const soldOut = product.stock === 0;
@@ -20,9 +21,7 @@ export function ProductCard({ product, priority = false }: { product: Product; p
               className="object-cover"
             />
           ) : (
-            <div className="flex h-full items-center justify-center bg-paper-2 p-6 text-center">
-              <span className="font-display text-lg text-muted">{product.name}</span>
-            </div>
+            <GarmentPlate colours={product.colours} category={product.category} />
           )}
           {soldOut ? (
             <span className="label absolute left-0 top-0 bg-ink px-2 py-1 text-paper">Sold out</span>

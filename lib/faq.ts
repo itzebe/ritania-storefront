@@ -3,7 +3,11 @@ import { brand, replyTime } from "./brand";
 export const faqs = [
   {
     q: "How do I know which size to order?",
-    a: "Every piece lists the sizes it comes in. Ask us for the measurements of the piece you want — bust, waist, hip, length — and we will send them before you pay. Your size is confirmed on WhatsApp before the order is packed.",
+    a: "Trousers are listed by waist size, shirts and sets by S–XXL. Send us your chest and waist on WhatsApp and we will tell you which size to take, and the measurements of the exact piece you are buying, before you pay.",
+  },
+  {
+    q: "What are the clothes made of?",
+    a: "Wool, linen and cotton, chosen for how they wear in Lagos heat. Each piece lists its cloth and construction on its page, and if you want to know more before buying — weight, lining, whether it creases — ask us.",
   },
   {
     q: "How can I pay?",
@@ -23,11 +27,15 @@ export const faqs = [
   },
   {
     q: "Will sold-out pieces come back?",
-    a: "Sometimes, but not always in the same cloth. We work in small runs, so once a print is finished it rarely returns. If a piece you want is sold out, ask us — it may be possible to make it again.",
+    a: "Sometimes, but not always in the same cloth. We buy in short runs, so once a bolt is finished that colour rarely returns. If a piece you want is sold out, ask us — it may be possible to get it again.",
   },
   {
-    q: "Can you make a piece in my size?",
-    a: "Ask us on WhatsApp with the piece and your measurements. It depends on the style and the fabric left, so we will tell you honestly whether it can be done and how long it takes.",
+    q: "Do you make larger or smaller sizes?",
+    a: "Ask us on WhatsApp with the piece and your measurements. It depends on the style and the cloth left, so we will tell you honestly whether it can be done and how long it takes.",
+  },
+  {
+    q: "Do you sell to resellers or in bulk?",
+    a: "Message us with what you need and how many. We price bundles separately, and a set of shirt and trouser bought together is always cheaper than the two pieces on their own.",
   },
   {
     q: "Where are you based?",

@@ -51,7 +51,7 @@ export function ShopControls({ counts, total, activeCategory, activeSort, query 
               type="search"
               value={term}
               onChange={(e) => setTerm(e.target.value)}
-              placeholder="Search: adire, dress, two-piece…"
+              placeholder="Search: wool, linen, shirt, trouser…"
               className="w-full bg-transparent py-2 text-sm outline-none placeholder:text-muted/70"
             />
           </div>

@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { getProducts, categoryCounts } from "@/lib/products";
 import { ProductCard } from "@/components/product-card";
@@ -6,11 +5,18 @@ import { brand, whatsappLink } from "@/lib/brand";
 
 export const revalidate = 60;
 
+const palette = [
+  { name: "Charcoal", hex: "#33363b" },
+  { name: "Camel", hex: "#b08a5e" },
+  { name: "Stone", hex: "#cbc0ae" },
+  { name: "Midnight", hex: "#1b2433" },
+];
+
 const steps = [
   {
     n: "01",
-    title: "Choose your piece and size",
-    body: "Every piece lists the sizes it comes in. Ask for the measurements of the one you want and we will send them before you pay.",
+    title: "Choose the piece and the size",
+    body: "Trousers are listed by waist, shirts and sets by S–XXL. Unsure between two? Send your chest and waist on WhatsApp and we will tell you which to take.",
   },
   {
     n: "02",
@@ -33,22 +39,20 @@ export default async function HomePage() {
     <>
       {/* ── Hero ───────────────────────────────────────────────────────── */}
       <section className="shell pt-8 pb-16 md:pt-14 md:pb-24">
-        <div className="grid gap-10 md:grid-cols-12 md:items-end md:gap-8">
-          <div className="md:col-span-5 md:pb-8">
+        <div className="grid gap-12 md:grid-cols-12 md:items-end md:gap-10">
+          <div className="md:col-span-7 md:pb-6">
             <p className="label flex items-center gap-3 text-muted">
               <span className="h-px w-8 bg-clay" aria-hidden="true" />
-              SS26 — Lagos
+              Lagos · since {brand.established}
             </p>
             <h1 className="mt-5 text-display enter">
-              Clothes that
+              Dressed quietly.
               <br />
-              hold their
-              <br />
-              <span className="italic text-clay">shape.</span>
+              <span className="italic text-clay">Noticed</span> anyway.
             </h1>
-            <p className="mt-6 max-w-[36ch] text-lg text-ink-2 enter enter-2">
-              Small-run ready-to-wear in adire, aso-oke and hand-dyed cotton — from Lagos, worn
-              from Lekki to Abuja.
+            <p className="mt-6 max-w-[42ch] text-lg text-ink-2 enter enter-2">
+              Menswear in wool, linen and cotton — tailored trousers, shirts and sets for the modern
+              man. Cut in short runs, sold from Lagos, delivered nationwide.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3 enter enter-3">
               <Link href="/shop" className="btn btn-solid">
@@ -77,28 +81,27 @@ export default async function HomePage() {
             </dl>
           </div>
 
-          <div className="md:col-span-7">
-            <figure className="relative">
-              <div className="card-media aspect-[4/5] md:aspect-[5/6]">
-                <Image
-                  src="/uploads/hero.jpg"
-                  alt={`Model wearing a ${brand.name} one-shoulder dress in hand-printed blue and coral cotton`}
-                  fill
-                  priority
-                  sizes="(min-width: 768px) 58vw, 100vw"
-                  className="object-cover"
-                />
-              </div>
-              <figcaption className="absolute -bottom-6 left-0 max-w-[19rem] border border-line bg-paper p-4 md:-bottom-8 md:left-6">
-                <p className="label text-[0.5625rem] text-clay">Plate 01</p>
-                <p className="mt-1.5 text-sm leading-snug">
-                  Ìtàn one-shoulder dress, hand-printed cotton.
-                </p>
-                <Link href="/product/itan-print-maxi" className="label mt-2 inline-block text-[0.5625rem] link-underline">
-                  View the piece
-                </Link>
-              </figcaption>
-            </figure>
+          <div className="md:col-span-5">
+            <div className="border border-line">
+              <p className="label flex items-center justify-between border-b border-line px-4 py-3 text-[0.5625rem] text-muted">
+                The palette
+                <span>Wool · Linen · Cotton</span>
+              </p>
+              <ul>
+                {palette.map(({ name, hex }) => (
+                  <li key={name} className="flex items-stretch border-b border-line">
+                    <span aria-hidden="true" className="w-1/2" style={{ backgroundColor: hex }} />
+                    <span className="flex w-1/2 items-center justify-between gap-3 px-4 py-7">
+                      <span className="font-display text-xl">{name}</span>
+                      <span className="label text-[0.5rem] text-muted">{hex}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <p className="px-4 py-3 text-xs text-muted">
+                Every piece is listed in the colours it actually comes in.
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -133,7 +136,7 @@ export default async function HomePage() {
               to dress
             </h2>
             <p className="mt-4 max-w-[26ch] text-sm text-muted">
-              The collection is small on purpose. Four categories, restocked when the cloth runs out.
+              The collection is small on purpose. Four categories, restocked when a run sells out.
             </p>
           </div>
 
@@ -167,32 +170,30 @@ export default async function HomePage() {
 
       {/* ── Editorial band ─────────────────────────────────────────────── */}
       <section className="bg-moss text-paper">
-        <div className="grid md:grid-cols-2">
-          <div className="relative aspect-[4/3] md:aspect-auto md:min-h-[32rem]">
-            <Image
-              src="/uploads/editorial-street.jpg"
-              alt="Two tailors at work in a Lagos workshop, one fitting a blouse on a model"
-              fill
-              sizes="(min-width: 768px) 50vw, 100vw"
-              className="object-cover"
-            />
-          </div>
-          <div className="flex flex-col justify-center px-6 py-14 sm:px-10 md:px-14 lg:px-20">
+        <div className="shell grid gap-10 py-16 md:grid-cols-12 md:items-end md:gap-12 md:py-24">
+          <div className="md:col-span-7">
             <p className="label text-paper/60">The label</p>
-            <h2 className="mt-4 font-display text-3xl md:text-4xl">
-              The cloth comes
-              <br />
-              before the design.
-            </h2>
-            <p className="mt-6 max-w-[42ch] text-paper/80">
-              Adire, aso-oke and hand-dyed cotton, cut to what the cloth wants to be. Pieces come in
-              short runs — when a run is gone, the colour rarely comes back the same.
+            <p className="mt-6 font-display text-3xl leading-[1.15] md:text-[2.75rem]">
+              No logos. No print. Just the weight of the cloth, the line of the shoulder, and a
+              trouser that holds its crease until you take it off.
+            </p>
+          </div>
+          <div className="md:col-span-5 md:pb-2">
+            <p className="max-w-[38ch] text-paper/80">
+              Wool, linen and cotton in colours that work together, bought in short runs. When a run
+              is gone it is gone — the next cloth is rarely the same shade.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/about" className="btn border-paper bg-paper text-ink hover:border-paper hover:bg-transparent hover:text-paper">
+              <Link
+                href="/about"
+                className="btn border-paper bg-paper text-ink hover:border-paper hover:bg-transparent hover:text-paper"
+              >
                 Read the label story
               </Link>
-              <Link href="/shop" className="btn border-paper/40 text-paper hover:border-paper hover:bg-paper hover:text-ink">
+              <Link
+                href="/shop"
+                className="btn border-paper/40 text-paper hover:border-paper hover:bg-paper hover:text-ink"
+              >
                 See what is in stock
               </Link>
             </div>

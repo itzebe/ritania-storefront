@@ -41,7 +41,7 @@ function dismiss() {
 
 /**
  * Shown while the catalogue still holds sample pieces, so nobody mistakes
- * placeholder photography or prices for a real offer.
+ * placeholder prices for a real offer.
  */
 export function DemoNotice() {
   const hidden = useSyncExternalStore(subscribe, getSnapshot, () => false);
@@ -53,7 +53,7 @@ export function DemoNotice() {
         <p className="label truncate text-[0.625rem] text-ink-2">
           <span className="text-clay">Demo</span>
           <span className="sm:hidden"> · sample pieces</span>
-          <span className="hidden sm:inline"> · sample pieces &amp; placeholder photography</span>
+          <span className="hidden sm:inline"> · sample pieces &amp; prices, replace with your own</span>
           <a href="/admin" className="ml-2 hidden underline underline-offset-2 hover:text-clay sm:inline">
             add your own
           </a>

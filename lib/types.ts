@@ -1,6 +1,6 @@
-export type Category = "Dresses" | "Sets" | "Tops" | "Occasion";
+export type Category = "Trousers" | "Shirts" | "Sets" | "Occasion";
 
-export const CATEGORIES: Category[] = ["Dresses", "Sets", "Tops", "Occasion"];
+export const CATEGORIES: Category[] = ["Trousers", "Shirts", "Sets", "Occasion"];
 
 export type Product = {
   id: string;

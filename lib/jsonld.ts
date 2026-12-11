@@ -13,7 +13,6 @@ export function clothingStore() {
     name: brand.nameFull,
     description: brand.description,
     url: brand.url,
-    image: `${brand.url}/uploads/hero.jpg`,
     telephone: `+${brand.whatsapp}`,
     priceRange: "₦₦",
     currenciesAccepted: "NGN",

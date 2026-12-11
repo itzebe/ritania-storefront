@@ -5,7 +5,8 @@ import { Newsletter } from "./newsletter";
 
 const shopLinks = [
   { href: "/shop", label: "All pieces" },
-  { href: "/shop?category=Dresses", label: "Dresses" },
+  { href: "/shop?category=Trousers", label: "Trousers" },
+  { href: "/shop?category=Shirts", label: "Shirts" },
   { href: "/shop?category=Sets", label: "Two-piece sets" },
   { href: "/shop?category=Occasion", label: "Occasion" },
 ];

@@ -28,7 +28,7 @@ type Draft = {
 const emptyDraft: Draft = {
   name: "",
   slug: "",
-  category: "Dresses",
+  category: "Trousers",
   price: "",
   compareAtPrice: "",
   summary: "",
