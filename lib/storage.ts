@@ -76,7 +76,9 @@ export async function readFileBuffer(filePath: string): Promise<Buffer | null> {
   }
   try {
     return await fs.readFile(localPath(filePath));
-  } catch {
+  } catch (err) {
+    const code = (err as NodeJS.ErrnoException).code;
+    if (code !== "ENOENT") console.error(`Could not read ${filePath}:`, err);
     return null;
   }
 }
