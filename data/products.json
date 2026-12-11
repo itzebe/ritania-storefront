@@ -1,0 +1,263 @@
+[
+  {
+    "id": "itan-print-maxi",
+    "slug": "itan-print-maxi",
+    "name": "Ìtàn Print Maxi Dress",
+    "category": "Dresses",
+    "price": 68000,
+    "compareAtPrice": 82000,
+    "featured": true,
+    "stock": 6,
+    "summary": "A floor-length column in hand-printed cotton, cut to skim rather than cling.",
+    "description": "Ìtàn means story, and the print on this dress is a written one: geometric Adire motifs screen-printed by hand in Abeokuta, then cut into a clean column silhouette with a single shoulder and a side slit to the knee. It is lined through the bodice, weighted at the hem so it falls straight, and finished with a concealed side zip. Wear it to a wedding in the afternoon and to dinner afterwards.",
+    "details": [
+      "100% cotton, hand-printed Adire in Abeokuta",
+      "Fully lined bodice, weighted hem",
+      "Concealed side zip, single shoulder",
+      "Dry clean or hand wash cold, line dry in shade",
+      "Model is 5'9\" and wears a UK 8"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colours": [
+      "Indigo",
+      "Clay",
+      "Ecru"
+    ],
+    "images": [
+      "/uploads/p-itan-print-maxi.jpg"
+    ],
+    "createdAt": "2026-12-11T09:00:00.000Z",
+    "updatedAt": "2026-12-11T09:00:00.000Z"
+  },
+  {
+    "id": "ila-stripe-set",
+    "slug": "ila-stripe-set",
+    "name": "Ìlà Stripe Two-Piece",
+    "category": "Sets",
+    "price": 74500,
+    "featured": true,
+    "stock": 4,
+    "summary": "Shirt and wide-leg trousers in woven aso-oke stripe. Sold as a set.",
+    "description": "A two-piece cut from hand-woven aso-oke stripe, the cloth traditionally made for ceremonies in Iseyin. The shirt is boxy with a camp collar and dropped shoulder; the trousers sit high and fall wide to the ankle. Worn together it reads formal; split them and each works with denim or a plain tee. The weave is mid-weight and softens with every wear.",
+    "details": [
+      "Hand-woven aso-oke, 60% cotton 40% viscose",
+      "Relaxed shirt, high-waisted wide-leg trouser",
+      "Sold as a two-piece set",
+      "Dry clean recommended",
+      "Model is 5'10\" and wears a UK 10"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colours": [
+      "Cobalt",
+      "Ochre"
+    ],
+    "images": [
+      "/uploads/p-ila-stripe-set.jpg"
+    ],
+    "createdAt": "2026-12-10T09:00:00.000Z",
+    "updatedAt": "2026-12-11T09:00:00.000Z"
+  },
+  {
+    "id": "owu-blouse-skirt",
+    "slug": "owu-blouse-skirt",
+    "name": "Òwú Blouse & Wrap Skirt",
+    "category": "Sets",
+    "price": 58000,
+    "featured": true,
+    "stock": 5,
+    "summary": "Cotton-poplin blouse with a hand-tied head wrap and printed wrap skirt.",
+    "description": "A three-piece in the everyday sense: a crisp cotton-poplin blouse with a soft bow at the neck, a midi wrap skirt in wax print, and a matching gele head wrap tied by hand in the studio. The skirt wraps and ties at the waist, so it adjusts across two sizes. This is the piece customers buy for church, for introductions, and for the office on Friday.",
+    "details": [
+      "Cotton poplin blouse, wax-print cotton skirt",
+      "Adjustable tie waist on the skirt",
+      "Includes matching gele head wrap",
+      "Machine wash cold, gentle cycle",
+      "Model is 5'7\" and wears a UK 8"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colours": [
+      "Ivory / Cerise",
+      "Ivory / Indigo"
+    ],
+    "images": [
+      "/uploads/p-owu-blouse-skirt.jpg"
+    ],
+    "createdAt": "2026-12-09T09:00:00.000Z",
+    "updatedAt": "2026-12-11T09:00:00.000Z"
+  },
+  {
+    "id": "duro-sculpted-gown",
+    "slug": "duro-sculpted-gown",
+    "name": "Dúró Sculpted Gown",
+    "category": "Occasion",
+    "price": 145000,
+    "stock": 3,
+    "summary": "A structured evening gown in textured brocade with a defined shoulder.",
+    "description": "Dúró means to stand, and this gown is built to. The bodice is interfaced brocade with a raised shoulder line and a deep V, boned through the front so it holds its shape without a bra. The skirt falls in a narrow column with a walking vent. Made in small numbers — three in this run — and finished by hand at the waist seam.",
+    "details": [
+      "Textured brocade, fully lined",
+      "Boned bodice, defined shoulder",
+      "Walking vent at the back hem",
+      "Specialist dry clean only",
+      "Model is 5'9\" and wears a UK 8"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "colours": [
+      "Onyx",
+      "Bronze"
+    ],
+    "images": [
+      "/uploads/p-duro-sculpted-gown.jpg"
+    ],
+    "createdAt": "2026-12-08T09:00:00.000Z",
+    "updatedAt": "2026-12-11T09:00:00.000Z",
+    "featured": false
+  },
+  {
+    "id": "aso-ofi-shoulder-wrap",
+    "slug": "aso-ofi-shoulder-wrap",
+    "name": "Aso-Ofi Shoulder Wrap",
+    "category": "Tops",
+    "price": 39500,
+    "stock": 8,
+    "summary": "A hand-woven aso-ofi strip to drape over the shoulder or tie at the waist.",
+    "description": "A single length of hand-woven aso-ofi, fringed at both ends and wide enough to drape over one shoulder, wear as a wrap top, or knot at the waist over a slip dress. Woven in Iseyin on a narrow loom, so no two lengths are identical. It is the easiest way to add ceremony to something plain.",
+    "details": [
+      "Hand-woven aso-ofi cotton, 200cm x 60cm",
+      "Hand-knotted fringe",
+      "One size, styled many ways",
+      "Spot clean or dry clean",
+      "Colour may vary slightly — each length is woven individually"
+    ],
+    "sizes": [
+      "One size"
+    ],
+    "colours": [
+      "Magenta / Gold",
+      "Indigo / Silver"
+    ],
+    "images": [
+      "/uploads/p-aso-ofi-wrap.jpg"
+    ],
+    "createdAt": "2026-12-07T09:00:00.000Z",
+    "updatedAt": "2026-12-11T09:00:00.000Z",
+    "featured": false
+  },
+  {
+    "id": "beadwork-shift-dress",
+    "slug": "beadwork-shift-dress",
+    "name": "Beadwork Shift Dress",
+    "category": "Dresses",
+    "price": 52000,
+    "stock": 7,
+    "summary": "A simple shift in cotton damask with hand-set beadwork at the yoke.",
+    "description": "A shift dress that does the work for you: cotton damask in a deep indigo, cut straight with a round neck and a hem that sits just below the knee. The yoke is hand-beaded in the studio with a repeating crest motif — subtle in daylight, catching light in the evening. Pockets in the side seams, because a dress without pockets is a costume.",
+    "details": [
+      "Cotton damask, unlined",
+      "Hand-set beadwork at the yoke",
+      "Side seam pockets",
+      "Hand wash cold, dry flat",
+      "Model is 5'6\" and wears a UK 10"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colours": [
+      "Indigo",
+      "Ecru"
+    ],
+    "images": [
+      "/uploads/p-beadwork-shift.jpg"
+    ],
+    "createdAt": "2026-12-06T09:00:00.000Z",
+    "updatedAt": "2026-12-11T09:00:00.000Z",
+    "featured": false
+  },
+  {
+    "id": "orun-boubou",
+    "slug": "orun-boubou",
+    "name": "Ọ̀run Boubou Gown",
+    "category": "Occasion",
+    "price": 98000,
+    "stock": 4,
+    "summary": "A sweeping boubou in silk-blend aso-oke, cut for movement.",
+    "description": "Cut wide and long in a silk-blend aso-oke, the Ọ̀run is a boubou that moves. It falls from a single shoulder seam to the floor with an embroidered placket at the chest, and the sleeves are cut in one piece with the body so nothing interrupts the line. Made for an owambe, and forgiving enough to eat a full plate in.",
+    "details": [
+      "Silk-blend aso-oke, embroidered placket",
+      "One-size-free cut, fits UK 8–18",
+      "Floor length, 147cm from shoulder",
+      "Dry clean only",
+      "Colour: burnt orange with tonal embroidery"
+    ],
+    "sizes": [
+      "One size"
+    ],
+    "colours": [
+      "Burnt Orange",
+      "Indigo"
+    ],
+    "images": [
+      "/uploads/p-orun-boubou.jpg"
+    ],
+    "createdAt": "2026-12-05T09:00:00.000Z",
+    "updatedAt": "2026-12-11T09:00:00.000Z",
+    "featured": false
+  },
+  {
+    "id": "iyaw-bridal-veil",
+    "slug": "iyaw-bridal-veil",
+    "name": "Ìyàwó Bridal Veil & Gele",
+    "category": "Occasion",
+    "price": 85000,
+    "stock": 2,
+    "summary": "A cathedral-length tulle veil with a pre-tied gele, made to order.",
+    "description": "A bridal set made to order: a cathedral-length tulle veil with a hand-finished pencil edge, and a pre-tied gele in matching tulle so it holds its shape from the church to the reception without re-tying. Choose ivory or soft white at checkout and we will confirm the tie style with you on WhatsApp before we cut.",
+    "details": [
+      "Cathedral-length tulle, pencil edge",
+      "Pre-tied gele, wired to hold shape",
+      "Made to order in 10–14 days",
+      "Ivory or soft white",
+      "Dry clean only"
+    ],
+    "sizes": [
+      "One size"
+    ],
+    "colours": [
+      "Ivory",
+      "Soft White"
+    ],
+    "images": [
+      "/uploads/p-iyaw-bridal.jpg"
+    ],
+    "createdAt": "2026-12-04T09:00:00.000Z",
+    "updatedAt": "2026-12-11T09:00:00.000Z",
+    "featured": false
+  }
+]

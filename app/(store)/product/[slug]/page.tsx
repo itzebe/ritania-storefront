@@ -1,0 +1,201 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { getProducts, getProductBySlug, relatedProducts } from "@/lib/products";
+import { Gallery } from "@/components/gallery";
+import { AddToBag } from "@/components/add-to-bag";
+import { ProductCard } from "@/components/product-card";
+import { JsonLd } from "@/components/jsonld";
+import { breadcrumbs, productLd } from "@/lib/jsonld";
+import { naira } from "@/lib/money";
+import { brand } from "@/lib/brand";
+
+export const revalidate = 60;
+
+export async function generateStaticParams() {
+  const products = await getProducts();
+  return products.map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const product = await getProductBySlug(slug);
+  if (!product) return { title: "Piece not found" };
+  const image = product.images[0];
+  return {
+    title: product.name,
+    description: `${product.summary} ${naira(product.price)}. ${product.category} by ${brand.nameFull}, delivered nationwide in Nigeria.`,
+    alternates: { canonical: `/product/${product.slug}` },
+    openGraph: {
+      title: `${product.name} — ${naira(product.price)}`,
+      description: product.summary,
+      type: "website",
+      images: image ? [{ url: image, width: 1200, height: 1500, alt: product.name }] : undefined,
+    },
+  };
+}
+
+export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const product = await getProductBySlug(slug);
+  if (!product) notFound();
+
+  const all = await getProducts();
+  const related = relatedProducts(all, product, 4);
+
+  return (
+    <>
+      <JsonLd data={productLd(product)} />
+      <JsonLd
+        data={breadcrumbs([
+          { name: "Home", href: "/" },
+          { name: "Shop", href: "/shop" },
+          { name: product.name, href: `/product/${product.slug}` },
+        ])}
+      />
+
+      <div className="shell">
+        <nav aria-label="Breadcrumb" className="label flex flex-wrap items-center gap-2 pt-6 text-muted">
+          <Link href="/" className="hover:text-clay">
+            Home
+          </Link>
+          <span aria-hidden="true">/</span>
+          <Link href="/shop" className="hover:text-clay">
+            Shop
+          </Link>
+          <span aria-hidden="true">/</span>
+          <Link href={`/shop?category=${encodeURIComponent(product.category)}`} className="hover:text-clay">
+            {product.category}
+          </Link>
+          <span aria-hidden="true">/</span>
+          <span className="text-ink">{product.name}</span>
+        </nav>
+
+        <div className="mt-6 grid gap-10 pb-16 md:grid-cols-12 md:gap-12">
+          <div className="md:col-span-7">
+            <Gallery images={product.images} name={product.name} />
+          </div>
+
+          <div className="md:col-span-5">
+            <div className="md:sticky md:top-24">
+              <p className="label text-clay">{product.category}</p>
+              <h1 className="mt-2 text-3xl">{product.name}</h1>
+              <p className="mt-3 max-w-[38ch] text-ink-2">{product.summary}</p>
+
+              <div className="mt-6">
+                <AddToBag product={product} />
+              </div>
+
+              <div className="mt-8 divide-y divide-line border-y border-line">
+                <details className="group py-4" open>
+                  <summary className="label flex cursor-pointer list-none items-center justify-between">
+                    The piece
+                    <span aria-hidden="true" className="text-base transition-transform group-open:rotate-45">
+                      +
+                    </span>
+                  </summary>
+                  <div className="mt-3 space-y-4 text-sm text-ink-2">
+                    <p>{product.description}</p>
+                    {product.colours.length ? (
+                      <p>
+                        <span className="text-muted">Colours: </span>
+                        {product.colours.join(", ")}
+                      </p>
+                    ) : null}
+                  </div>
+                </details>
+
+                <details className="group py-4">
+                  <summary className="label flex cursor-pointer list-none items-center justify-between">
+                    Fabric &amp; care
+                    <span aria-hidden="true" className="text-base transition-transform group-open:rotate-45">
+                      +
+                    </span>
+                  </summary>
+                  <ul className="mt-3 space-y-2 text-sm text-ink-2">
+                    {product.details.map((d) => (
+                      <li key={d} className="flex gap-3">
+                        <span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 bg-clay" />
+                        {d}
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+
+                <details className="group py-4">
+                  <summary className="label flex cursor-pointer list-none items-center justify-between">
+                    Sizing
+                    <span aria-hidden="true" className="text-base transition-transform group-open:rotate-45">
+                      +
+                    </span>
+                  </summary>
+                  <div className="mt-3 space-y-2 text-sm text-ink-2">
+                    <p>Available: {product.sizes.join(" · ")}</p>
+                    <Link href="/size-guide" className="link-underline">
+                      Full measurements in centimetres →
+                    </Link>
+                  </div>
+                </details>
+
+                <details className="group py-4">
+                  <summary className="label flex cursor-pointer list-none items-center justify-between">
+                    Delivery &amp; returns
+                    <span aria-hidden="true" className="text-base transition-transform group-open:rotate-45">
+                      +
+                    </span>
+                  </summary>
+                  <div className="mt-3 space-y-2 text-sm text-ink-2">
+                    <p>Lagos: 1–2 working days. Nationwide: 2–5 working days. Free Lagos delivery over ₦150,000.</p>
+                    <p>Unworn pieces can be returned within 7 days of delivery.</p>
+                    <Link href="/delivery-returns" className="link-underline">
+                      Read the full policy →
+                    </Link>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section className="shell border-t border-line py-16">
+        <div className="flex items-end justify-between gap-6">
+          <h2 className="text-2xl">Wear it with</h2>
+          <Link href={`/shop?category=${encodeURIComponent(product.category)}`} className="label link-underline">
+            More {product.category.toLowerCase()} →
+          </Link>
+        </div>
+        <div className="mt-8 grid grid-cols-2 gap-x-5 gap-y-10 lg:grid-cols-4">
+          {related.map((p) => (
+            <ProductCard key={p.id} product={p} />
+          ))}
+        </div>
+      </section>
+
+      <section className="shell pb-16">
+        <div className="relative overflow-hidden bg-moss text-paper">
+          <div className="grid items-center gap-0 md:grid-cols-2">
+            <div className="relative aspect-[4/3] md:aspect-[16/11]">
+              <Image
+                src="/uploads/adire-stack.jpg"
+                alt="A stack of hand-dyed adire cloth in indigo, rust and green"
+                fill
+                sizes="(min-width: 768px) 50vw, 100vw"
+                className="object-cover"
+              />
+            </div>
+            <div className="px-6 py-10 sm:px-10">
+              <p className="label text-paper/60">Made in small runs</p>
+              <h2 className="mt-3 font-display text-2xl">The same cloth rarely comes twice.</h2>
+              <p className="mt-3 max-w-[40ch] text-sm text-paper/80">
+                When a run sells out we do not reorder the print. If you love a piece, take the size
+                now — or ask us to cut it to measure.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
