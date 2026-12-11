@@ -35,7 +35,7 @@ export default async function HomePage() {
   return (
     <>
       {/* ── Hero ───────────────────────────────────────────────────────── */}
-      <section className="shell grid items-center gap-12 pb-16 pt-10 lg:grid-cols-12 lg:gap-16 lg:pb-24 lg:pt-16">
+      <section className="shell grid items-center gap-12 pb-16 pt-10 lg:grid-cols-12 lg:items-end lg:gap-16 lg:pb-16 lg:pt-12">
         <div className="lg:col-span-6 lg:pb-6">
           <p className="eyebrow fade-in" style={{ "--d": "80ms" } as React.CSSProperties}>
             Lagos · Est. {brand.established}
@@ -90,7 +90,7 @@ export default async function HomePage() {
         <div className="lg:col-span-6">
           <div className="fade-in" style={{ "--d": "200ms" } as React.CSSProperties}>
             <Link href={`/product/${hero.slug}`} className="group block">
-              <div className="media aspect-[4/5] w-full">
+              <div className="media aspect-[4/5] w-full lg:max-h-[calc(100svh-19rem)]">
                 <div className="h-full w-full transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]">
                   <GarmentPlate
                     colours={hero.colours}
