@@ -7,13 +7,23 @@ import { CATEGORIES } from "@/lib/types";
 
 type Props = {
   counts: { category: string; count: number }[];
+  audiences: { audience: string; count: number }[];
   total: number;
   activeCategory?: string;
+  activeAudience?: string;
   activeSort?: string;
   query?: string;
 };
 
-export function ShopControls({ counts, total, activeCategory, activeSort, query }: Props) {
+export function ShopControls({
+  counts,
+  audiences,
+  total,
+  activeCategory,
+  activeAudience,
+  activeSort,
+  query,
+}: Props) {
   const router = useRouter();
   const params = useSearchParams();
   const [term, setTerm] = useState(query ?? "");
@@ -39,6 +49,7 @@ export function ShopControls({ counts, total, activeCategory, activeSort, query 
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <form action="/shop" method="get" role="search" className="flex w-full max-w-md items-end gap-3">
           {activeCategory ? <input type="hidden" name="category" value={activeCategory} /> : null}
+          {activeAudience ? <input type="hidden" name="audience" value={activeAudience} /> : null}
           {activeSort ? <input type="hidden" name="sort" value={activeSort} /> : null}
           <div className="flex-1 border-b border-line focus-within:border-ink">
             <label htmlFor="shop-search" className="label sr-only">
@@ -80,7 +91,37 @@ export function ShopControls({ counts, total, activeCategory, activeSort, query 
         </div>
       </div>
 
-      <div className="mt-4 flex flex-wrap gap-2">
+      <div className="mt-4 flex flex-wrap items-center gap-2">
+        <span className="label mr-1 text-[0.5625rem] text-muted">Shop</span>
+        <Link
+          href={buildHref({ audience: undefined })}
+          aria-current={!activeAudience ? "true" : undefined}
+          className={`label border px-3 py-2 transition-colors ${
+            !activeAudience ? "border-ink bg-ink text-paper" : "border-line hover:border-ink"
+          }`}
+        >
+          Everyone
+        </Link>
+        {audiences.map(({ audience, count }) => {
+          const active = activeAudience === audience;
+          return (
+            <Link
+              key={audience}
+              href={buildHref({ audience })}
+              aria-current={active ? "true" : undefined}
+              className={`label border px-3 py-2 transition-colors ${
+                active ? "border-ink bg-ink text-paper" : "border-line hover:border-ink"
+              }`}
+            >
+              {audience}
+              <span className={active ? "text-paper/60" : "text-muted"}> · {count}</span>
+            </Link>
+          );
+        })}
+      </div>
+
+      <div className="mt-2 flex flex-wrap items-center gap-2">
+        <span className="label mr-1 text-[0.5625rem] text-muted">Type</span>
         <Link
           href={buildHref({ category: undefined })}
           aria-current={!activeCategory ? "true" : undefined}

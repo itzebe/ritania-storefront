@@ -34,9 +34,10 @@ export const metadata: Metadata = {
   description: brand.description,
   applicationName: brand.nameFull,
   keywords: [
-    "Nigerian menswear brand",
-    "Lagos menswear",
+    "Nigerian clothing brand",
+    "Lagos clothing brand",
     "quiet luxury Nigeria",
+    "unisex clothing Lagos",
     "tailored trousers Lagos",
     "linen shirts Nigeria",
     "buy clothes online Nigeria",

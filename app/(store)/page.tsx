@@ -16,7 +16,7 @@ const steps = [
   {
     n: "01",
     title: "Choose the piece and the size",
-    body: "Trousers are listed by waist, shirts and sets by S–XXL. Unsure between two? Send your chest and waist on WhatsApp and we will tell you which to take.",
+    body: "Every piece says who it is cut for and which sizes it comes in. Unsure between two? Send your measurements on WhatsApp and we will tell you which to take.",
   },
   {
     n: "02",
@@ -51,8 +51,8 @@ export default async function HomePage() {
               <span className="italic text-clay">Noticed</span> anyway.
             </h1>
             <p className="mt-6 max-w-[42ch] text-lg text-ink-2 enter enter-2">
-              Menswear in wool, linen and cotton — tailored trousers, shirts and sets for the modern
-              man. Cut in short runs, sold from Lagos, delivered nationwide.
+              Quiet luxury in wool, linen and cotton — tailored trousers, shirts, sets and occasion
+              pieces for women and men. Short runs, sold from Lagos, delivered nationwide.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3 enter enter-3">
               <Link href="/shop" className="btn btn-solid">

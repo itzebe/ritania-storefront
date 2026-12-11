@@ -10,10 +10,10 @@ export const brand = {
   name: env("NEXT_PUBLIC_BRAND_NAME", "Ritania"),
   byline: env("NEXT_PUBLIC_BRAND_BYLINE", "by Nancy Imperio"),
   nameFull: env("NEXT_PUBLIC_BRAND_NAME_FULL", "Ritania by Nancy Imperio"),
-  tagline: env("NEXT_PUBLIC_TAGLINE", "Quiet luxury menswear from Lagos."),
+  tagline: env("NEXT_PUBLIC_TAGLINE", "Quiet luxury clothing from Lagos."),
   description: env(
     "NEXT_PUBLIC_DESCRIPTION",
-    "Ritania by Nancy Imperio is a menswear label in Lagos, Nigeria: quiet luxury in wool, linen and cotton, cut in short runs. It sells online only: every piece is listed with the sizes it comes in, paid for in Naira, and delivered nationwide.",
+    "Ritania by Nancy Imperio is a clothing label in Lagos, Nigeria: quiet luxury in wool, linen and cotton, cut for women and men in short runs. It sells online only: every piece is listed with the sizes it comes in, paid for in Naira, and delivered nationwide.",
   ),
   established: env("NEXT_PUBLIC_BRAND_ESTABLISHED", "2021"),
   city: env("NEXT_PUBLIC_CITY", "Lagos"),

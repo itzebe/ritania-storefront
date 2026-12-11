@@ -27,7 +27,8 @@
     ],
     "images": [],
     "createdAt": "2026-12-11T09:00:00.000Z",
-    "updatedAt": "2026-12-11T09:00:00.000Z"
+    "updatedAt": "2026-12-11T09:00:00.000Z",
+    "audience": "Men"
   },
   {
     "id": "pleated-cotton-trouser",
@@ -59,7 +60,8 @@
     ],
     "images": [],
     "createdAt": "2026-12-10T09:00:00.000Z",
-    "updatedAt": "2026-12-10T09:00:00.000Z"
+    "updatedAt": "2026-12-10T09:00:00.000Z",
+    "audience": "Unisex"
   },
   {
     "id": "poplin-shirt",
@@ -90,7 +92,8 @@
     ],
     "images": [],
     "createdAt": "2026-12-09T09:00:00.000Z",
-    "updatedAt": "2026-12-09T09:00:00.000Z"
+    "updatedAt": "2026-12-09T09:00:00.000Z",
+    "audience": "Unisex"
   },
   {
     "id": "linen-camp-shirt",
@@ -121,7 +124,8 @@
     ],
     "images": [],
     "createdAt": "2026-12-08T09:00:00.000Z",
-    "updatedAt": "2026-12-08T09:00:00.000Z"
+    "updatedAt": "2026-12-08T09:00:00.000Z",
+    "audience": "Men"
   },
   {
     "id": "knit-polo",
@@ -152,7 +156,8 @@
     ],
     "images": [],
     "createdAt": "2026-12-07T09:00:00.000Z",
-    "updatedAt": "2026-12-07T09:00:00.000Z"
+    "updatedAt": "2026-12-07T09:00:00.000Z",
+    "audience": "Unisex"
   },
   {
     "id": "shirt-trouser-set",
@@ -183,7 +188,8 @@
     ],
     "images": [],
     "createdAt": "2026-12-06T09:00:00.000Z",
-    "updatedAt": "2026-12-06T09:00:00.000Z"
+    "updatedAt": "2026-12-06T09:00:00.000Z",
+    "audience": "Unisex"
   },
   {
     "id": "unstructured-blazer",
@@ -213,7 +219,8 @@
     ],
     "images": [],
     "createdAt": "2026-12-05T09:00:00.000Z",
-    "updatedAt": "2026-12-05T09:00:00.000Z"
+    "updatedAt": "2026-12-05T09:00:00.000Z",
+    "audience": "Men"
   },
   {
     "id": "dinner-suit",
@@ -243,6 +250,100 @@
     ],
     "images": [],
     "createdAt": "2026-12-04T09:00:00.000Z",
-    "updatedAt": "2026-12-04T09:00:00.000Z"
+    "updatedAt": "2026-12-04T09:00:00.000Z",
+    "audience": "Men"
+  },
+  {
+    "id": "wide-leg-trouser",
+    "slug": "wide-leg-trouser",
+    "name": "Wide-Leg Trouser",
+    "category": "Trousers",
+    "audience": "Women",
+    "price": 34000,
+    "featured": true,
+    "stock": 5,
+    "sizes": [
+      "6",
+      "8",
+      "10",
+      "12",
+      "14"
+    ],
+    "colours": [
+      "Black",
+      "Stone"
+    ],
+    "summary": "A high-waisted trouser that falls straight from the hip and skims the shoe.",
+    "description": "High waist, pressed crease down the front, and a leg that falls straight rather than tapering. Cut long so it can be hemmed to your shoe, with a hook closure and a clean waistband.",
+    "details": [
+      "High waist, pressed crease",
+      "Straight leg, cut long for hemming",
+      "Hook closure, clean waistband"
+    ],
+    "createdAt": "2026-12-11T10:00:00.000Z",
+    "images": [],
+    "updatedAt": "2026-12-11T10:00:00.000Z"
+  },
+  {
+    "id": "silk-shirt",
+    "slug": "silk-shirt",
+    "name": "Silk Shirt",
+    "category": "Shirts",
+    "audience": "Women",
+    "price": 38000,
+    "featured": false,
+    "stock": 4,
+    "sizes": [
+      "6",
+      "8",
+      "10",
+      "12",
+      "14"
+    ],
+    "colours": [
+      "Ivory",
+      "Black"
+    ],
+    "summary": "Sandwashed silk with a soft collar and a cuff you can roll.",
+    "description": "Sandwashed silk, which takes the shine off and makes it wearable in the day. Soft collar, dropped shoulder, and a long cuff that can be rolled back. Wears loose over a trouser or tucked.",
+    "details": [
+      "Sandwashed silk",
+      "Soft collar, dropped shoulder",
+      "Long roll-back cuff"
+    ],
+    "createdAt": "2026-12-05T10:00:00.000Z",
+    "images": [],
+    "updatedAt": "2026-12-05T10:00:00.000Z"
+  },
+  {
+    "id": "column-dress",
+    "slug": "column-dress",
+    "name": "Column Dress",
+    "category": "Occasion",
+    "audience": "Women",
+    "price": 58000,
+    "featured": false,
+    "stock": 3,
+    "sizes": [
+      "6",
+      "8",
+      "10",
+      "12",
+      "14"
+    ],
+    "colours": [
+      "Black",
+      "Camel"
+    ],
+    "summary": "A floor-length column with a high neck and a slit that only shows when you move.",
+    "description": "Cut on the bias so it follows the body without gripping it, with a high neck, no sleeves and a slit to the knee. Lined through the bodice and weighted at the hem so it falls straight.",
+    "details": [
+      "Bias cut, lined bodice",
+      "High neck, sleeveless",
+      "Weighted hem, side slit"
+    ],
+    "createdAt": "2026-12-04T10:00:00.000Z",
+    "images": [],
+    "updatedAt": "2026-12-04T10:00:00.000Z"
   }
 ]

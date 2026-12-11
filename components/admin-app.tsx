@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { CATEGORIES, type Order, type Product } from "@/lib/types";
+import { AUDIENCES, CATEGORIES, type Order, type Product } from "@/lib/types";
 import { naira } from "@/lib/money";
 import { brand } from "@/lib/brand";
 import { slugify } from "@/lib/slug";
@@ -13,6 +13,7 @@ type Draft = {
   name: string;
   slug: string;
   category: string;
+  audience: string;
   price: string;
   compareAtPrice: string;
   summary: string;
@@ -29,6 +30,7 @@ const emptyDraft: Draft = {
   name: "",
   slug: "",
   category: "Trousers",
+  audience: "Unisex",
   price: "",
   compareAtPrice: "",
   summary: "",
@@ -47,6 +49,7 @@ function toDraft(p: Product): Draft {
     name: p.name,
     slug: p.slug,
     category: p.category,
+    audience: p.audience,
     price: String(p.price),
     compareAtPrice: p.compareAtPrice ? String(p.compareAtPrice) : "",
     summary: p.summary,
@@ -305,6 +308,21 @@ export function AdminApp({ writable }: { writable: boolean }) {
                   {CATEGORIES.map((c) => (
                     <option key={c} value={c}>
                       {c}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              <label className="block">
+                <span className="label text-muted">Cut for</span>
+                <select
+                  className="field"
+                  value={draft.audience}
+                  onChange={(e) => setDraft({ ...draft, audience: e.target.value })}
+                >
+                  {AUDIENCES.map((a) => (
+                    <option key={a} value={a}>
+                      {a}
                     </option>
                   ))}
                 </select>

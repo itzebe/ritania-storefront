@@ -47,8 +47,11 @@ export function productLd(product: Product) {
     brand: { "@type": "Brand", name: brand.name },
     category: product.category,
     color: product.colours.join(", ") || undefined,
-    material: product.details.find((d) => /cotton|silk|linen|wool|adire|aso/i.test(d)),
-    audience: { "@type": "PeopleAudience", suggestedGender: "unisex" },
+    material: product.details.find((d) => /cotton|silk|linen|wool|mohair|knit/i.test(d)),
+    audience: {
+      "@type": "PeopleAudience",
+      suggestedGender: product.audience === "Unisex" ? "unisex" : product.audience.toLowerCase(),
+    },
     offers: {
       "@type": "Offer",
       url: `${brand.url}/product/${product.slug}`,

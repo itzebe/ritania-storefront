@@ -3,7 +3,11 @@ import { brand, replyTime } from "./brand";
 export const faqs = [
   {
     q: "How do I know which size to order?",
-    a: "Trousers are listed by waist size, shirts and sets by S–XXL. Send us your chest and waist on WhatsApp and we will tell you which size to take, and the measurements of the exact piece you are buying, before you pay.",
+    a: "Every piece says who it is cut for — women, men or unisex — and lists its sizes. Send us your measurements on WhatsApp and we will tell you which size to take, and the measurements of the exact piece you are buying, before you pay.",
+  },
+  {
+    q: "Do you sell for men and women?",
+    a: "Yes. The label cuts for everyone, and each piece is marked women, men or unisex so you know how it is cut before you order. Sizing differs between them — women's pieces run UK 6–14, men's and unisex pieces S–XXL, trousers by waist — so check the size guide or ask us.",
   },
   {
     q: "What are the clothes made of?",

@@ -1,6 +1,6 @@
 import "server-only";
 import { readJson, writeText } from "./storage";
-import { CATEGORIES, type Category, type Product } from "./types";
+import { AUDIENCES, CATEGORIES, type Audience, type Category, type Product } from "./types";
 import { parsePrice } from "./money";
 
 const FILE = "data/products.json";
@@ -27,6 +27,7 @@ export async function getFeatured(limit = 4): Promise<Product[]> {
 export type ShopQuery = {
   q?: string;
   category?: string;
+  audience?: string;
   size?: string;
   sort?: string;
   max?: string;
@@ -37,6 +38,9 @@ export function filterProducts(all: Product[], query: ShopQuery): Product[] {
   let list = all;
   if (query.category && CATEGORIES.includes(query.category as Category)) {
     list = list.filter((p) => p.category === query.category);
+  }
+  if (query.audience && AUDIENCES.includes(query.audience as Audience)) {
+    list = list.filter((p) => p.audience === query.audience);
   }
   if (query.size) {
     list = list.filter((p) => p.sizes.map((s) => s.toLowerCase()).includes(query.size!.toLowerCase()));
@@ -64,6 +68,13 @@ export function filterProducts(all: Product[], query: ShopQuery): Product[] {
     default:
       return list;
   }
+}
+
+export function audienceCounts(products: Product[]) {
+  return AUDIENCES.map((audience) => ({
+    audience,
+    count: products.filter((p) => p.audience === audience).length,
+  }));
 }
 
 export function categoryCounts(all: Product[]) {
@@ -105,6 +116,9 @@ export function validateProduct(input: unknown): ValidationResult {
 
   const category = String(raw.category ?? "");
   if (!CATEGORIES.includes(category as Category)) errors.category = "Choose a category.";
+
+  const audience = String(raw.audience ?? "Unisex");
+  if (!AUDIENCES.includes(audience as Audience)) errors.audience = "Choose who the piece is cut for.";
 
   const summary = String(raw.summary ?? "").trim();
   if (summary.length < 10) errors.summary = "Write one line describing the piece (10+ characters).";
@@ -154,6 +168,7 @@ export function validateProduct(input: unknown): ValidationResult {
       slug,
       name,
       category: category as Category,
+      audience: audience as Audience,
       price: price!,
       compareAtPrice: compareAt && compareAt > price! ? compareAt : undefined,
       summary,

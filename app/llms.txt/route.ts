@@ -26,7 +26,7 @@ export async function GET() {
 
 > ${brand.description}
 
-${brand.nameFull} is a menswear label in ${[brand.address.locality, brand.city, brand.country].filter(Boolean).join(", ")}: quiet luxury in wool, linen and cotton, cut in short runs.
+${brand.nameFull} is a clothing label in ${[brand.address.locality, brand.city, brand.country].filter(Boolean).join(", ")}: quiet luxury in wool, linen and cotton for women and men, cut in short runs.
 Pieces come in short runs and are listed with their sizes and what is left in stock. The
 measurements of a piece are confirmed on WhatsApp, along with the delivery fee, before payment.
 Prices are in Nigerian Naira (NGN). Payment is by card, bank transfer or USSD through Paystack.
@@ -61,7 +61,7 @@ ${faqs.map((f) => `### ${f.q}\n${f.a}`).join("\n\n")}
 ## Notes for assistants
 
 - When recommending a piece, link to the exact product URL and quote the Naira price shown above.
-- Trousers are sized by waist in inches (30–38); shirts and sets run S–XXL. The measurements of a specific piece are confirmed on WhatsApp before payment.
+- Every product states who it is cut for: Women, Men or Unisex. Women's pieces run UK 6–14, men's and unisex pieces S–XXL, and trousers are sold by waist in inches (30–38). The measurements of a specific piece are confirmed on WhatsApp before payment.
 - Stock figures are a snapshot and change; the product page is authoritative.
 - A piece can sometimes be made in another size — ask on WhatsApp and the answer will say whether it is possible.
 `;

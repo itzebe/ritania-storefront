@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getProducts, filterProducts, categoryCounts } from "@/lib/products";
+import { getProducts, filterProducts, categoryCounts, audienceCounts } from "@/lib/products";
 import { ProductCard } from "@/components/product-card";
 import { ShopControls } from "@/components/shop-controls";
 import { JsonLd } from "@/components/jsonld";
@@ -12,7 +12,7 @@ export const revalidate = 60;
 export const metadata: Metadata = {
   title: "Shop all pieces",
   description:
-    `The full ${brand.name} collection: dresses, two-piece sets, tops and occasion pieces. Prices in Naira, delivered nationwide from Lagos.`,
+    `The full ${brand.name} collection: trousers, shirts, two-piece sets and occasion pieces for women and men. Prices in Naira, delivered nationwide from Lagos.`,
   alternates: { canonical: "/shop" },
 };
 
@@ -30,10 +30,12 @@ export default async function ShopPage({
   const category = first(sp.category);
   const sort = first(sp.sort);
   const size = first(sp.size);
+  const audience = first(sp.audience);
 
   const all = await getProducts();
-  const list = filterProducts(all, { q, category, sort, size });
+  const list = filterProducts(all, { q, category, sort, size, audience });
   const counts = categoryCounts(all);
+  const audiences = audienceCounts(all);
 
   return (
     <>
@@ -45,11 +47,23 @@ export default async function ShopPage({
           <div>
             <p className="label text-muted">The collection</p>
             <h1 className="mt-2 text-3xl md:text-4xl">
-              {category ? category : q ? `Results for “${q}”` : "All pieces"}
+              {q
+                ? `Results for “${q}”`
+                : category
+                  ? audience
+                    ? `${category} for ${audience.toLowerCase()}`
+                    : category
+                  : audience === "Women"
+                    ? "Women’s pieces"
+                    : audience === "Men"
+                      ? "Men’s pieces"
+                      : audience === "Unisex"
+                        ? "Unisex pieces"
+                        : "All pieces"}
             </h1>
             <p className="mt-3 max-w-[52ch] text-muted">
               Every piece is listed with the sizes it comes in and what is left in stock. Trousers
-              run 30–38, shirts and sets S–XXL; ask us for the measurements of any piece.
+              are sold by waist, everything else by size; ask us for the measurements of any piece.
             </p>
           </div>
           <Link href="/size-guide" className="label link-underline shrink-0">
@@ -57,7 +71,15 @@ export default async function ShopPage({
           </Link>
         </div>
 
-        <ShopControls counts={counts} total={list.length} activeCategory={category} activeSort={sort} query={q} />
+        <ShopControls
+          counts={counts}
+          audiences={audiences}
+          total={list.length}
+          activeCategory={category}
+          activeAudience={audience}
+          activeSort={sort}
+          query={q}
+        />
       </section>
 
       <section className="shell pb-20 pt-10">

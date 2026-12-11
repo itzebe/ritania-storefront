@@ -2,11 +2,17 @@ export type Category = "Trousers" | "Shirts" | "Sets" | "Occasion";
 
 export const CATEGORIES: Category[] = ["Trousers", "Shirts", "Sets", "Occasion"];
 
+/** Who a piece is cut for. The label dresses everyone, so most pieces are Unisex. */
+export type Audience = "Women" | "Men" | "Unisex";
+
+export const AUDIENCES: Audience[] = ["Women", "Men", "Unisex"];
+
 export type Product = {
   id: string;
   slug: string;
   name: string;
   category: Category;
+  audience: Audience;
   /** Price in whole naira. */
   price: number;
   /** Optional "was" price in whole naira, shown struck through. */

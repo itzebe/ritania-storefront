@@ -14,7 +14,7 @@ import {
 
 export const metadata: Metadata = {
   title: "The label",
-  description: `${brand.nameFull} is a menswear label in ${brand.city}, ${brand.country}: quiet luxury in wool, linen and cotton, sold online with delivery nationwide.`,
+  description: `${brand.nameFull} is a clothing label in ${brand.city}, ${brand.country}: quiet luxury in wool, linen and cotton for women and men, sold online with delivery nationwide.`,
   alternates: { canonical: "/about" },
 };
 
@@ -22,7 +22,7 @@ const promises = [
   {
     n: "01",
     title: "Sizes on every piece",
-    body: "Trousers are listed by waist, shirts and sets by S–XXL. Ask for the measurements of any piece and we send them before you pay.",
+    body: "Every piece says who it is cut for — women, men or unisex — and the sizes it comes in. Ask for the measurements of any piece and we send them before you pay.",
   },
   {
     n: "02",
@@ -42,7 +42,7 @@ const promises = [
 ];
 
 const atAGlance = [
-  { term: "Sizes", detail: "Waist 30–38, S–XXL" },
+  { term: "Sizes", detail: "UK 6–14, waist 30–38, S–XXL" },
   { term: "Cloth", detail: "Wool, linen, cotton" },
   { term: "Delivery", detail: "Nationwide in Nigeria" },
   { term: "Payment", detail: "Card, transfer, USSD" },
@@ -69,8 +69,8 @@ export default function AboutPage() {
           </div>
           <div className="md:col-span-5 md:pb-3">
             <p className="text-lg text-ink-2">
-              {brand.name} is {brand.byline.replace(/^by /, "")}&apos;s menswear label: quiet luxury
-              for a real week — the office, a wedding, church, a Friday night.
+              {brand.name} is {brand.byline.replace(/^by /, "")}&apos;s label: quiet luxury cut for
+              women and men, for a real week — the office, a wedding, church, a Friday night.
             </p>
           </div>
         </div>

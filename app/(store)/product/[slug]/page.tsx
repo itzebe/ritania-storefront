@@ -78,7 +78,9 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
           <div className="md:col-span-5">
             <div className="md:sticky md:top-24">
-              <p className="label text-clay">{product.category}</p>
+              <p className="label text-clay">
+                {product.category} · {product.audience}
+              </p>
               <h1 className="mt-2 text-3xl">{product.name}</h1>
               <p className="mt-3 max-w-[38ch] text-ink-2">{product.summary}</p>
 
