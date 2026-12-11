@@ -7,7 +7,7 @@ import { brand, whatsappLink } from "@/lib/brand";
 export const metadata: Metadata = {
   title: "Size guide",
   description:
-    `Measurements in centimetres for every ${brand.name} size from XS to XL, how to measure yourself, and what to do if you are between sizes.`,
+    "How to measure yourself, typical XS–XL body measurements, and how your size is confirmed on WhatsApp before you pay.",
   alternates: { canonical: "/size-guide" },
 };
 
@@ -30,14 +30,14 @@ export default function SizeGuidePage() {
             <p className="label text-muted">Fit</p>
             <h1 className="mt-2 text-3xl md:text-4xl">Size guide</h1>
             <p className="mt-4 max-w-[34ch] text-muted">
-              Our pieces are cut to a standard Nigerian fit — closer at the shoulder than European
-              sizing, with room through the hip.
+              Every piece lists the sizes it comes in. Ask us for the measurements of the piece you
+              are looking at and we will send them before you pay.
             </p>
             <div className="mt-6 border-t border-line pt-4 text-sm">
               <p className="label text-muted">Between sizes?</p>
               <p className="mt-2 text-ink-2">
-                Go up for a relaxed fit, down for a close one. Or send us your measurements and we will
-                choose for you.
+                Go up for a relaxed fit, down for a close one. Or send us your bust, waist and hip and
+                we will tell you which size to take.
               </p>
               <a
                 href={whatsappLink(`Hello ${brand.name}, here are my measurements — which size should I take?`)}
@@ -54,7 +54,7 @@ export default function SizeGuidePage() {
             <div className="overflow-x-auto">
               <table className="w-full min-w-[34rem] border-collapse text-left text-sm">
                 <caption className="label mb-3 text-left text-muted">
-                  Body measurements in centimetres
+                  Typical body measurements in centimetres — a starting point, not a promise
                 </caption>
                 <thead>
                   <tr className="border-y border-ink">
@@ -99,22 +99,23 @@ export default function SizeGuidePage() {
                 </ul>
               </div>
               <div>
-                <h2 className="text-xl">Lengths</h2>
+                <h2 className="text-xl">Confirmed before you pay</h2>
                 <ul className="mt-3 space-y-2 text-sm text-ink-2">
-                  <li>Midi dresses: 118–124cm from shoulder.</li>
-                  <li>Maxi dresses: 145–150cm from shoulder.</li>
-                  <li>Trouser inside leg: 78–84cm.</li>
-                  <li>Lengths are adjusted free of charge on made-to-measure orders.</li>
+                  <li>The measurements of the exact piece you are ordering.</li>
+                  <li>Whether your size is still in stock.</li>
+                  <li>The delivery fee for your area.</li>
+                  <li>The full total, before any money is sent.</li>
                 </ul>
               </div>
             </div>
 
             <p className="mt-10 border-t border-line pt-4 text-sm text-muted">
-              Nothing here quite right?{" "}
+              Sizes above are a guide only. The measurements of the piece you order are confirmed on
+              WhatsApp before payment —{" "}
               <Link href="/shop" className="link-underline">
-                Browse the collection
+                browse the collection
               </Link>{" "}
-              or ask us to cut to your measurements.
+              and ask us about any piece.
             </p>
           </div>
         </div>

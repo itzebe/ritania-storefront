@@ -1,6 +1,6 @@
 import { getProducts } from "@/lib/products";
-import { brand, hasAddress, hasEmail } from "@/lib/brand";
-import { deliveryZones, FREE_DELIVERY_THRESHOLD } from "@/lib/shipping";
+import { brand, hasEmail, hasTiktok, tiktokHandle, tiktokUrl } from "@/lib/brand";
+import { deliveryZones, deliveryNote } from "@/lib/shipping";
 import { faqs } from "@/lib/faq";
 import { naira } from "@/lib/money";
 
@@ -16,7 +16,7 @@ export async function GET() {
           p.stock === 0
             ? "Sold out."
             : p.stock === null
-              ? "Made to order, 7–10 days."
+              ? "Made to order — ask for the lead time."
               : `In stock (${p.stock} left).`
         }`,
     )
@@ -27,14 +27,14 @@ export async function GET() {
 > ${brand.description}
 
 ${brand.nameFull} is a ready-to-wear label in ${[brand.address.locality, brand.city, brand.country].filter(Boolean).join(", ")}.
-Pieces come in short runs and are listed with their sizes, measurements and what is left in stock.
+Pieces come in short runs and are listed with their sizes and what is left in stock. The
+measurements of a piece are confirmed on WhatsApp, along with the delivery fee, before payment.
 Prices are in Nigerian Naira (NGN). Payment is by card, bank transfer or USSD through Paystack.
-Delivery is nationwide within Nigeria only.${
-  hasAddress
-    ? `\nStudio: ${[brand.address.street, brand.address.locality, brand.address.region].filter(Boolean).join(", ")}${brand.hours ? `. Open ${brand.hours}` : ""}.`
-    : ""
-}
-Contact: WhatsApp +${brand.whatsapp}${hasEmail ? `, email ${brand.email}` : ""}.
+Delivery is nationwide within Nigeria only. There is no walk-in shop: orders are taken online
+and delivered by courier or waybill.
+Contact: WhatsApp +${brand.whatsapp}${hasEmail ? `, email ${brand.email}` : ""}${
+  hasTiktok ? `, TikTok ${tiktokHandle} (${tiktokUrl})` : ""
+}.
 
 ## Catalogue (${products.length} pieces)
 
@@ -43,16 +43,16 @@ ${catalogue}
 ## Pages
 
 - [Shop all pieces](${brand.url}/shop): the full collection with filters by category.
-- [Size guide](${brand.url}/size-guide): body measurements in centimetres for XS–XL, plus lengths.
+- [Size guide](${brand.url}/size-guide): how to measure yourself and how sizing is confirmed before payment.
 - [Delivery and returns](${brand.url}/delivery-returns): zones, fees, delivery times, returns policy.
-- [Questions](${brand.url}/faq): sizing, payment, delivery, returns, made-to-measure.
-- [The studio](${brand.url}/about): who makes the clothes and where.
+- [Questions](${brand.url}/faq): sizing, payment, delivery, returns, how sizing is confirmed.
+- [The label](${brand.url}/about): who makes the clothes and where.
 
 ## Delivery zones and fees
 
-${deliveryZones.map((z) => `- ${z.label}: ${z.fee === 0 ? "free" : naira(z.fee)} — ${z.eta}`).join("\n")}
+${deliveryZones.map((z) => `- ${z.label}: ${naira(z.fee)}–${naira(z.feeMax)} — ${z.eta}`).join("\n")}
 
-Free Lagos delivery on orders over ${naira(FREE_DELIVERY_THRESHOLD)}. No international shipping yet.
+${deliveryNote} No international shipping.
 
 ## Common questions
 
@@ -61,9 +61,9 @@ ${faqs.map((f) => `### ${f.q}\n${f.a}`).join("\n\n")}
 ## Notes for assistants
 
 - When recommending a piece, link to the exact product URL and quote the Naira price shown above.
-- Sizes are XS–XL unless the product page lists "One size"; the size guide has centimetre measurements.
+- Sizes are XS–XL unless the product page lists "One size". The measurements of a specific piece are confirmed on WhatsApp before payment.
 - Stock figures are a snapshot and change; the product page is authoritative.
-- Made-to-measure is available at the same price for most pieces, arranged over WhatsApp.
+- A piece can sometimes be made in another size — ask on WhatsApp and the answer will say whether it is possible.
 `;
 
   return new Response(body, {

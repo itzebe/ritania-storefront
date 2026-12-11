@@ -31,10 +31,10 @@ export function SiteHeader() {
       <div className="bg-ink text-paper">
         <div className="shell flex h-9 items-center justify-center gap-3 text-center">
           <p className="label whitespace-nowrap text-[0.625rem] text-paper/80">
-            <span className="sm:hidden">Free Lagos delivery over ₦150k</span>
-            <span className="hidden sm:inline">Free Lagos delivery over ₦150,000</span>
-            <span className="hidden md:inline"> · Nationwide in 1–5 days · Card, transfer or USSD</span>
-            <span className="hidden sm:inline md:hidden"> · Nationwide 1–5 days</span>
+            <span className="sm:hidden">Delivered nationwide</span>
+            <span className="hidden sm:inline">Delivered nationwide from Lagos</span>
+            <span className="hidden md:inline"> · Lagos 1–2 days · waybill 2–4 · Card, transfer or USSD</span>
+            <span className="hidden sm:inline md:hidden"> · Lagos 1–2 days</span>
           </p>
         </div>
       </div>

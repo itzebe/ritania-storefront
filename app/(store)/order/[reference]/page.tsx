@@ -3,7 +3,7 @@ import Link from "next/link";
 import { paystackConfigured, verifyTransaction } from "@/lib/paystack";
 import { recordOrder } from "@/lib/orders";
 import { naira } from "@/lib/money";
-import { brand, studioLabel, whatsappLink } from "@/lib/brand";
+import { brand, whatsappLink } from "@/lib/brand";
 import { ClearCart } from "@/components/clear-cart";
 import type { Customer, Order, OrderItem } from "@/lib/types";
 
@@ -94,7 +94,7 @@ export default async function OrderPage({
               rel="noopener noreferrer"
               className="btn btn-line"
             >
-              Message the studio
+              Message us
             </a>
           </div>
           <p className="mt-6 text-sm text-muted">
@@ -180,9 +180,8 @@ export default async function OrderPage({
               {order.customer.phone}
             </address>
             <p className="mt-5 border-t border-line pt-4 text-sm text-muted">
-              {order.deliveryZone.toLowerCase().includes("pick up") || order.delivery === 0
-                ? `Ready for pickup at the ${studioLabel} within 24 hours.`
-                : "Lagos orders arrive in 1–2 working days; nationwide in 2–5. You will get a tracking number on WhatsApp."}
+              Lagos orders arrive in 1–2 working days; outside Lagos, 2–4 by waybill. You will get
+              the tracking details on WhatsApp the day it is sent.
             </p>
           </div>
         </aside>

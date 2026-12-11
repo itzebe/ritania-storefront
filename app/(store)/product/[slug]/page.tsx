@@ -133,7 +133,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                   <div className="mt-3 space-y-2 text-sm text-ink-2">
                     <p>Available: {product.sizes.join(" · ")}</p>
                     <Link href="/size-guide" className="link-underline">
-                      Full measurements in centimetres →
+                      How sizing works →
                     </Link>
                   </div>
                 </details>
@@ -146,8 +146,10 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                     </span>
                   </summary>
                   <div className="mt-3 space-y-2 text-sm text-ink-2">
-                    <p>Lagos: 1–2 working days. Nationwide: 2–5 working days. Free Lagos delivery over ₦150,000.</p>
-                    <p>Unworn pieces can be returned within 7 days of delivery.</p>
+                    <p>Lagos and close by: 1–2 working days, ₦2,500–₦3,000. Outside Lagos by waybill: 2–4 working days, ₦3,500–₦4,000.</p>
+                    <p>
+                      We refund or replace a piece only when it is unavailable or the mistake is ours.
+                    </p>
                     <Link href="/delivery-returns" className="link-underline">
                       Read the full policy →
                     </Link>

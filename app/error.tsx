@@ -13,7 +13,7 @@ export default function ErrorPage({ error, reset }: { error: Error & { digest?: 
       <p className="label text-clay">Something broke</p>
       <h1 className="mt-3 text-display">That did not load.</h1>
       <p className="mt-4 max-w-[40ch] text-muted">
-        The page hit an error. Try again — if it keeps happening, message the studio and we will sort
+        The page hit an error. Try again — if it keeps happening, message us and we will sort
         it out.
       </p>
       <div className="mt-8 flex flex-wrap gap-3">

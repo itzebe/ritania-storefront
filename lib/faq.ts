@@ -1,46 +1,44 @@
-import { brand, hasAddress } from "./brand";
+import { brand, replyTime } from "./brand";
 
 export const faqs = [
   {
     q: "How do I know which size to order?",
-    a: "Every piece runs XS to XL unless the product page says otherwise, and the size guide lists bust, waist and hip measurements in centimetres. If you are between two sizes, message us on WhatsApp with your measurements and we will tell you which one the model wore.",
+    a: "Every piece lists the sizes it comes in. Ask us for the measurements of the piece you want — bust, waist, hip, length — and we will send them before you pay. Your size is confirmed on WhatsApp before the order is packed.",
   },
   {
     q: "How can I pay?",
-    a: "You can pay on this site with a Nigerian debit or credit card (Verve, Mastercard, Visa), by bank transfer, or by USSD. All payments run through Paystack and are confirmed before we pack anything. Prices are in Naira.",
+    a: "On the site by card, bank transfer or USSD through Paystack, or by ordering on WhatsApp and paying by transfer. Prices are in Naira and nothing is packed until the payment is confirmed.",
   },
   {
     q: "Do you deliver outside Lagos?",
-    a: "Yes. We deliver to every state in Nigeria. Lagos orders arrive in one to two working days and other states in two to five working days, with a tracking number sent to you on WhatsApp.",
+    a: "Yes. We deliver across Nigeria — by courier inside Lagos and by waybill to other states. You get the tracking details on WhatsApp the day the piece is sent.",
   },
   {
     q: "How much does delivery cost?",
-    a: "Delivery starts at ₦2,500 inside Lagos and ranges from ₦4,500 to ₦7,000 for other states, depending on distance. Lagos delivery is free on orders over ₦150,000, and pickup at the Surulere studio is always free.",
+    a: "Lagos and close by is ₦2,500–₦3,000. Outside Lagos by waybill is ₦3,500–₦4,000. It depends on your area, so the exact fee is confirmed on WhatsApp before the piece is sent.",
   },
   {
     q: "Can I return a piece?",
-    a: "Yes — unworn pieces with tags attached can be returned within seven days of delivery. Made-to-measure and bridal pieces are cut for you and cannot be returned. Return shipping is paid by the customer.",
+    a: "We do not refund for a change of mind. If the piece you ordered is not available, or the mistake is ours — wrong item, wrong size, a fault — message us the day it arrives with photos and we will replace it or refund you.",
   },
   {
     q: "Will sold-out pieces come back?",
-    a: "Usually not in the same cloth. We work in small runs and buy fabric in small batches, so a sold-out print rarely returns. If a piece is sold out, ask us — we can often cut it to measure.",
+    a: "Sometimes, but not always in the same cloth. We work in small runs, so once a print is finished it rarely returns. If a piece you want is sold out, ask us — it may be possible to make it again.",
   },
   {
-    q: "Can you make a piece to my measurements?",
-    a: "Yes. Made-to-measure is the same price as the listed size for most pieces, and takes seven to fourteen days. Send your bust, waist, hip and height on WhatsApp to start.",
+    q: "Can you make a piece in my size?",
+    a: "Ask us on WhatsApp with the piece and your measurements. It depends on the style and the fabric left, so we will tell you honestly whether it can be done and how long it takes.",
   },
   {
-    q: "Is the fabric really hand-made?",
-    a: "Adire is hand-dyed and aso-oke is hand-woven, so colours vary slightly between pieces and no two lengths are identical. It is the reason a run is short.",
-  },
-  {
-    q: "Do you have a shop I can visit?",
-    a: hasAddress
-      ? `The studio is at ${[brand.address.street, brand.address.locality, brand.address.region].filter(Boolean).join(", ")}${brand.hours ? `, open ${brand.hours}` : ""}. Message ahead and we will set pieces aside for you to try.`
-      : "There is no walk-in shop listed yet — message us on WhatsApp and we will arrange a fitting or send your order.",
+    q: "Where are you based?",
+    a: `${brand.name} is a ${brand.city} label and sells online only. There is no walk-in shop: you order here or on WhatsApp, and we deliver or send the piece by waybill.`,
   },
   {
     q: "How do I track my order?",
-    a: "You get a tracking number on WhatsApp the day your order leaves the studio. You can also reply to your Paystack receipt or message us with your order reference.",
+    a: "You get the tracking details on WhatsApp the day your order leaves us. You can also message us with your order reference at any time.",
+  },
+  {
+    q: "How do I reach you?",
+    a: `WhatsApp is fastest — ${replyTime}. You can also email ${brand.email} or follow the label on TikTok.`,
   },
 ];

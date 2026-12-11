@@ -49,7 +49,7 @@ export default async function ShopPage({
             </h1>
             <p className="mt-3 max-w-[52ch] text-muted">
               Every piece is listed with the sizes it comes in and what is left in stock. Sizes
-              run XS–XL unless noted; the size guide has the measurements in centimetres.
+              run XS–XL unless noted; ask us for the measurements of any piece.
             </p>
           </div>
           <Link href="/size-guide" className="label link-underline shrink-0">
@@ -66,7 +66,7 @@ export default async function ShopPage({
             <h2 className="text-2xl">Nothing matches that yet.</h2>
             <p className="mx-auto mt-3 max-w-[42ch] text-muted">
               The collection is small. Try a broader search, or ask us on WhatsApp — we often have
-              pieces in the studio that are not listed.
+              pieces that are not listed yet.
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <Link href="/shop" className="btn btn-solid">

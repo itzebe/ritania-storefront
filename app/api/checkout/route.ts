@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getProducts } from "@/lib/products";
-import { findZone, FREE_DELIVERY_THRESHOLD } from "@/lib/shipping";
+import { findZone } from "@/lib/shipping";
 import { initializeTransaction, paystackConfigured } from "@/lib/paystack";
 import { toKobo } from "@/lib/money";
 import { brand } from "@/lib/brand";
@@ -55,7 +55,7 @@ export async function POST(request: Request) {
   if (customer.name.length < 2) return NextResponse.json({ error: "Enter your full name." }, { status: 400 });
   if (customer.phone.replace(/\D/g, "").length < 10)
     return NextResponse.json({ error: "Enter a valid phone number." }, { status: 400 });
-  if (zone.id !== "pickup" && customer.address.length < 8)
+  if (customer.address.length < 8)
     return NextResponse.json({ error: "Enter a delivery address." }, { status: 400 });
 
   const catalogue = await getProducts();
@@ -87,8 +87,7 @@ export async function POST(request: Request) {
   }
 
   const subtotal = items.reduce((n, i) => n + i.unitPrice * i.qty, 0);
-  const isLagos = zone.id.startsWith("lagos");
-  const delivery = isLagos && subtotal >= FREE_DELIVERY_THRESHOLD ? 0 : zone.fee;
+  const delivery = zone.fee;
   const total = subtotal + delivery;
 
   const reference = `ASA-${Date.now().toString(36).toUpperCase()}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;

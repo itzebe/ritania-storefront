@@ -1,10 +1,10 @@
-import { brand, hasAddress, hasEmail, hasInstagram, instagramUrl } from "./brand";
+import { brand, hasAddress, hasEmail, hasTiktok, tiktokUrl } from "./brand";
 import type { Product } from "./types";
 
 /** Only states what is actually configured: no invented address, pin or opening hours. */
 export function clothingStore() {
   const sameAs = [`https://wa.me/${brand.whatsapp}`];
-  if (hasInstagram) sameAs.push(instagramUrl);
+  if (hasTiktok) sameAs.push(tiktokUrl);
 
   return {
     "@context": "https://schema.org",
@@ -32,6 +32,7 @@ export function clothingStore() {
       : {}),
     ...(hasEmail ? { email: brand.email } : {}),
     sameAs,
+    ...(brand.established ? { foundingDate: brand.established } : {}),
   };
 }
 

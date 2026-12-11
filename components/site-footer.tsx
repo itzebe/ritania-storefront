@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { brand, hasAddress, hasEmail, hasInstagram, instagramHandle, instagramUrl, whatsappLink } from "@/lib/brand";
+import { brand, hasAddress, hasEmail, hasTiktok, tiktokHandle, tiktokUrl, whatsappLink } from "@/lib/brand";
 import { paystackConfigured } from "@/lib/paystack";
 import { Newsletter } from "./newsletter";
 
@@ -39,7 +39,11 @@ export function SiteFooter() {
                 </>
               ) : null}
             </p>
-          ) : null}
+          ) : (
+            <p className="mt-6 max-w-[30ch] text-sm text-ink-2">
+              Online only · {brand.city}, {brand.country}. Delivered nationwide.
+            </p>
+          )}
         </div>
 
         <nav aria-label="Shop" className="md:col-span-2">
@@ -76,10 +80,10 @@ export function SiteFooter() {
                 WhatsApp +{brand.whatsapp}
               </a>
             </li>
-            {hasInstagram ? (
+            {hasTiktok ? (
               <li>
-                <a href={instagramUrl} className="link-underline" target="_blank" rel="noopener noreferrer">
-                  Instagram {instagramHandle}
+                <a href={tiktokUrl} className="link-underline" target="_blank" rel="noopener noreferrer">
+                  TikTok {tiktokHandle}
                 </a>
               </li>
             ) : null}

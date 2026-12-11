@@ -10,17 +10,17 @@ const steps = [
   {
     n: "01",
     title: "Choose your piece and size",
-    body: "Every piece lists its measurements in the size guide. Between two sizes? Message us — we will tell you which one the model wore.",
+    body: "Every piece lists the sizes it comes in. Ask for the measurements of the one you want and we will send them before you pay.",
   },
   {
     n: "02",
     title: "Pay on the site, in Naira",
-    body: "Card, bank transfer or USSD through Paystack. Your payment is confirmed on this site before we cut or pack anything.",
+    body: "Card, bank transfer or USSD through Paystack, or order on WhatsApp and pay by transfer. Nothing is packed until the payment is confirmed.",
   },
   {
     n: "03",
     title: "Delivered, nationwide",
-    body: "Lagos in 1–2 working days, everywhere else in 2–5. You get a tracking number on WhatsApp the day it leaves the studio.",
+    body: "Lagos in 1–2 working days, elsewhere by waybill in 2–4. You get the tracking details on WhatsApp the day it is sent.",
   },
 ];
 
@@ -218,7 +218,7 @@ export default async function HomePage() {
         <p className="mt-10 text-sm text-muted">
           Prefer to talk first?{" "}
           <a href={whatsappLink(`Hello ${brand.name}, I would like to order.`)} className="link-underline" target="_blank" rel="noopener noreferrer">
-            Message the studio on WhatsApp
+            Message us on WhatsApp
           </a>{" "}
           — a person replies, usually within the hour.
         </p>
@@ -228,19 +228,20 @@ export default async function HomePage() {
       <section className="shell pb-4">
         <div className="grid items-center gap-8 border-y border-line py-12 md:grid-cols-12">
           <div className="md:col-span-8">
-            <h2 className="text-2xl md:text-3xl">Not your size on the rail?</h2>
+            <h2 className="text-2xl md:text-3xl">Is your size not listed?</h2>
             <p className="mt-3 max-w-[52ch] text-muted">
-              We cut to measure. Send your measurements on WhatsApp and we will quote you in a day.
+              Ask us. If the style and the cloth allow it, a piece can be made in your size — and we
+              will tell you honestly if it cannot.
             </p>
           </div>
           <div className="md:col-span-4 md:text-right">
             <a
-              href={whatsappLink(`Hello ${brand.name}, I would like a made-to-measure piece.`)}
+              href={whatsappLink(`Hello ${brand.name}, is my size available for a piece I like?`)}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-solid"
             >
-              Request made-to-measure
+              Ask about sizing
             </a>
           </div>
         </div>

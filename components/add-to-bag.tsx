@@ -125,11 +125,11 @@ export function AddToBag({ product }: { product: Product }) {
       <dl className="mt-8 space-y-3 border-t border-line pt-5 text-sm">
         <div className="flex justify-between gap-6">
           <dt className="text-muted">Delivery</dt>
-          <dd className="text-right">Lagos 1–2 days · Nationwide 2–5</dd>
+          <dd className="text-right">Lagos 1–2 days · waybill 2–4</dd>
         </div>
         <div className="flex justify-between gap-6">
           <dt className="text-muted">Returns</dt>
-          <dd className="text-right">7 days, unworn</dd>
+          <dd className="text-right">Only if it is unavailable or our mistake</dd>
         </div>
         <div className="flex justify-between gap-6">
           <dt className="text-muted">Payment</dt>

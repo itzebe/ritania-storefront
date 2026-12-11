@@ -81,8 +81,8 @@ export function AdminLogin({ configured }: { configured: boolean }) {
 
       <div className="relative hidden border-l border-line lg:block">
         <Image
-          src="/uploads/studio-shop.jpg"
-          alt="Finished garments on the rail in the studio"
+          src="/uploads/adire-stack.jpg"
+          alt="A stack of hand-dyed adire cloth"
           fill
           priority
           sizes="50vw"

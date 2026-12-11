@@ -8,7 +8,7 @@ import { brand, whatsappLink } from "@/lib/brand";
 export const metadata: Metadata = {
   title: "Questions",
   description:
-    "Sizing, payment, delivery across Nigeria, returns and made-to-measure — the answers to what customers ask most.",
+    "Sizing, payment, delivery across Nigeria and returns — the answers to what customers ask most.",
   alternates: { canonical: "/faq" },
 };
 
@@ -24,7 +24,7 @@ export default function FaqPage() {
             <p className="label text-muted">Help</p>
             <h1 className="mt-2 text-3xl md:text-4xl">Questions, answered.</h1>
             <p className="mt-4 max-w-[32ch] text-muted">
-              If your question is not here, WhatsApp is the fastest way to reach the studio.
+              If your question is not here, WhatsApp is the fastest way to reach us.
             </p>
             <a
               href={whatsappLink(`Hello ${brand.name}, I have a question.`)}
@@ -32,7 +32,7 @@ export default function FaqPage() {
               rel="noopener noreferrer"
               className="btn btn-line mt-6"
             >
-              Message the studio
+              Message us
             </a>
           </div>
 

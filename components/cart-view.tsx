@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useCart } from "./cart-provider";
 import { naira } from "@/lib/money";
-import { deliveryZones, findZone, FREE_DELIVERY_THRESHOLD } from "@/lib/shipping";
+import { deliveryZones, findZone, deliveryNote } from "@/lib/shipping";
 import { brand, whatsappLink } from "@/lib/brand";
 
 export function CartView({ paymentsReady }: { paymentsReady: boolean }) {
@@ -24,8 +24,7 @@ export function CartView({ paymentsReady }: { paymentsReady: boolean }) {
   const [error, setError] = useState("");
 
   const zone = findZone(zoneId) ?? deliveryZones[1];
-  const freeDelivery = zone.id.startsWith("lagos") && subtotal >= FREE_DELIVERY_THRESHOLD;
-  const delivery = lines.length === 0 ? 0 : freeDelivery ? 0 : zone.fee;
+  const delivery = lines.length === 0 ? 0 : zone.fee;
   const total = subtotal + delivery;
 
   const summaryText = useMemo(
@@ -33,8 +32,8 @@ export function CartView({ paymentsReady }: { paymentsReady: boolean }) {
       `Hello ${brand.name}, I would like to order:\n` +
       lines.map((l) => `• ${l.name} (size ${l.size}) x${l.qty} — ${naira(l.price * l.qty)}`).join("\n") +
       `\nSubtotal: ${naira(subtotal)}` +
-      `\nDelivery (${zone.label}): ${delivery === 0 ? "Free" : naira(delivery)}` +
-      `\nTotal: ${naira(total)}`,
+      `\nDelivery (${zone.label}): from ${naira(delivery)} — please confirm the exact fee` +
+      `\nTotal: ${naira(total)} + any delivery balance`,
     [lines, subtotal, delivery, total, zone.label],
   );
 
@@ -153,7 +152,7 @@ export function CartView({ paymentsReady }: { paymentsReady: boolean }) {
           <div className="mt-10">
             <h2 className="text-xl">Delivery details</h2>
             <p className="mt-1 text-sm text-muted">
-              We deliver nationwide from {brand.city}. Pickup is free at the studio.
+              We deliver across Nigeria — by courier in {brand.city}, by waybill elsewhere.
             </p>
 
             <div className="mt-6 grid gap-6 sm:grid-cols-2">
@@ -199,14 +198,12 @@ export function CartView({ paymentsReady }: { paymentsReady: boolean }) {
                 >
                   {deliveryZones.map((z) => (
                     <option key={z.id} value={z.id}>
-                      {z.label} — {z.fee === 0 ? "Free" : naira(z.fee)} · {z.eta}
+                      {z.label} — from {naira(z.fee)} · {z.eta}
                     </option>
                   ))}
                 </select>
               </label>
-              {zone.id !== "pickup" ? (
-                <>
-                  <label className="block sm:col-span-2">
+              <label className="block sm:col-span-2">
                     <span className="label text-muted">Street address</span>
                     <input
                       className="field"
@@ -236,10 +233,8 @@ export function CartView({ paymentsReady }: { paymentsReady: boolean }) {
                       required
                     />
                   </label>
-                </>
-              ) : null}
               <label className="block sm:col-span-2">
-                <span className="label text-muted">Note for the studio (optional)</span>
+                <span className="label text-muted">Note for us (optional)</span>
                 <input
                   className="field"
                   value={form.note}
@@ -266,13 +261,7 @@ export function CartView({ paymentsReady }: { paymentsReady: boolean }) {
                 </dt>
                 <dd className="font-mono">{delivery === 0 ? "Free" : naira(delivery)}</dd>
               </div>
-              {freeDelivery ? (
-                <p className="text-xs text-moss">Free Lagos delivery applied — order over ₦150,000.</p>
-              ) : zone.id.startsWith("lagos") ? (
-                <p className="text-xs text-muted">
-                  Add {naira(Math.max(0, FREE_DELIVERY_THRESHOLD - subtotal))} for free Lagos delivery.
-                </p>
-              ) : null}
+              <p className="text-xs leading-relaxed text-muted">{deliveryNote}</p>
               <div className="flex justify-between border-t border-line pt-3">
                 <dt className="label">Total</dt>
                 <dd className="font-display text-xl">{naira(total)}</dd>

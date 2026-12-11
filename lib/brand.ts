@@ -4,9 +4,7 @@
  */
 const env = (key: string, fallback = "") => (process.env[key] ?? fallback).trim();
 
-const street = env("NEXT_PUBLIC_ADDRESS_STREET");
-const locality = env("NEXT_PUBLIC_ADDRESS_LOCALITY");
-const instagram = env("NEXT_PUBLIC_INSTAGRAM");
+const tiktok = env("NEXT_PUBLIC_TIKTOK", "wearwithnancy");
 
 export const brand = {
   name: env("NEXT_PUBLIC_BRAND_NAME", "Ritania"),
@@ -15,38 +13,43 @@ export const brand = {
   tagline: env("NEXT_PUBLIC_TAGLINE", "Ready-to-wear from Lagos."),
   description: env(
     "NEXT_PUBLIC_DESCRIPTION",
-    "Ritania by Nancy Imperio is a ready-to-wear label in Lagos, Nigeria. Every piece is listed with its sizes and measurements, paid for on the site in Naira, and delivered nationwide.",
+    "Ritania by Nancy Imperio is a ready-to-wear label in Lagos, Nigeria. It sells online only: every piece is listed with the sizes it comes in, paid for in Naira, and delivered nationwide.",
   ),
-  established: env("NEXT_PUBLIC_BRAND_ESTABLISHED"),
+  established: env("NEXT_PUBLIC_BRAND_ESTABLISHED", "2021"),
   city: env("NEXT_PUBLIC_CITY", "Lagos"),
   country: "Nigeria",
+  /** There is no walk-in shop, so these stay empty unless one opens. */
   address: {
-    street,
-    locality,
+    street: env("NEXT_PUBLIC_ADDRESS_STREET"),
+    locality: env("NEXT_PUBLIC_ADDRESS_LOCALITY"),
     region: env("NEXT_PUBLIC_ADDRESS_REGION", "Lagos"),
     postalCode: env("NEXT_PUBLIC_ADDRESS_POSTAL"),
     countryCode: "NG",
   },
   hours: env("NEXT_PUBLIC_HOURS"),
-  whatsapp: env("NEXT_PUBLIC_WHATSAPP", "2348000000000"),
-  instagram,
-  email: env("NEXT_PUBLIC_EMAIL"),
+  whatsapp: env("NEXT_PUBLIC_WHATSAPP", "2349049613899"),
+  email: env("NEXT_PUBLIC_EMAIL", "ritaniaofficial@gmail.com"),
+  tiktok,
   url: env("NEXT_PUBLIC_SITE_URL", "http://localhost:3000").replace(/\/$/, ""),
   currency: "NGN",
   currencySymbol: "₦",
 };
 
 /** Only claim an address, an email or a handle when one is configured. */
-export const hasAddress = Boolean(street || locality);
+export const hasAddress = Boolean(brand.address.street || brand.address.locality);
 export const hasEmail = Boolean(brand.email);
-export const hasInstagram = Boolean(instagram);
-export const instagramUrl = instagram.startsWith("http")
-  ? instagram
-  : `https://instagram.com/${instagram.replace(/^@/, "")}`;
-export const instagramHandle = instagram.startsWith("http")
-  ? `@${instagram.replace(/\/$/, "").split("/").pop() ?? ""}`
-  : `@${instagram.replace(/^@/, "")}`;
-export const studioLabel = locality ? `${locality} studio` : `${brand.city} studio`;
+export const hasTiktok = Boolean(tiktok);
+
+const handleOf = (value: string) =>
+  `@${(value.replace(/^@/, "").replace(/\/$/, "").split("/").pop() ?? "").trim()}`;
+
+export const tiktokHandle = handleOf(tiktok);
+export const tiktokUrl = tiktok.startsWith("http")
+  ? tiktok
+  : `https://tiktok.com/${tiktokHandle}`;
+
+/** Shown wherever a customer is told how long a reply takes. */
+export const replyTime = "usually within the hour";
 
 export const demoMode = process.env.NEXT_PUBLIC_DEMO_MODE === "1";
 
